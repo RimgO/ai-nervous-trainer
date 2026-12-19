@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>あがり症 練習プラン</title>
+<meta name="claude:search" content="初対面の人と話すときの緊張を、8週間で少しずつ慣らしていく練習プランのアプリ。週ごとの小さな課題にチェックを入れ、予想と実際の緊張や疲れ、できたポイントを記録し、進み具合をグラフで見られる。緊張のしくみと3つの原因・対策の解説、思考記録の考え方ノート、PREPで組み立てる話す前のメモ、目を見て話す三角ゾーンのドリル（聞き手の表情が変わる）と自撮り練習、録音のお題（台本・自己紹介・アドリブ・意見）と録音した声のセルフチェックもある。段階的エクスポージャーの練習帳、習慣トラッカーのような見た目。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1d22);--ink:light-dark(#10282e,#e6f0f1);--mut:light-dark(#4f666b,#9fb5b9);
+--band:light-dark(#0f5c6e,#0f4553);--bandInk:#f2fbfc;--card:light-dark(#f2f7f8,#12303a);--line:light-dark(#d3e1e4,#24464f);
+--acc:light-dark(#e8552f,#ff7a55);--accSoft:light-dark(#fde3da,#4a2419);--ok:light-dark(#0f7a6a,#4fd1b8);--pre:light-dark(#9cc3cc,#3d7584)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--band);color:var(--bandInk);padding:20px 16px 0}
+.wrap{max-width:860px;margin:0 auto}
+h1{font-size:clamp(26px,6vw,38px);line-height:1.1;margin:0 0 4px;font-weight:700}
+.sub{margin:0 0 14px;opacity:.85;font-size:15px}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav button{flex:none;background:none;border:0;color:var(--bandInk);opacity:.75;font:inherit;font-weight:500;padding:12px 14px;min-height:44px;border-radius:10px 10px 0 0;cursor:pointer}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+main{padding:20px 16px 60px}
+section[hidden],.fb[hidden],[hidden]{display:none!important}
+h2{font-size:22px;line-height:1.25;margin:28px 0 10px}
+h2:first-child{margin-top:0}
+h3{font-size:17px;margin:0 0 6px}
+p{margin:0 0 10px}
+.mut{color:var(--mut);font-size:14px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:14px}
+.wk{background:var(--band);color:var(--bandInk);border-radius:16px;padding:18px}
+.wk .n{font-size:14px;opacity:.85}
+.wk h3{font-size:24px;line-height:1.2;margin:2px 0 6px}
+.wk p{margin:0}
+.tip{border-inline-start:4px solid var(--acc);padding:8px 12px;margin-top:12px;background:var(--accSoft);border-radius:0 10px 10px 0;font-size:15px}
+.tasks{list-style:none;margin:0;padding:0}
+.tasks li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.tasks li:last-child{border:0}
+.chk{flex:none;width:44px;height:44px;border-radius:12px;border:2px solid var(--pre);background:var(--bg);cursor:pointer;display:grid;place-items:center;color:#fff;font-size:22px;font-weight:700}
+.chk[aria-pressed=true]{background:var(--ok);border-color:var(--ok)}
+.tasks .t{flex:1}
+.cnt{flex:none;font-size:13px;color:var(--mut);text-align:end;min-width:62px}
+.cnt b{color:var(--ink);font-size:16px}
+.dots{display:flex;gap:3px;justify-content:flex-end;margin-top:3px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--ok)}
+button.btn{font:inherit;font-weight:700;min-height:44px;padding:10px 18px;border-radius:12px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+button.ghost{background:none;color:var(--ink);border:2px solid var(--line)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+label{font-weight:500;display:block;margin:12px 0 4px}
+.sl{display:flex;align-items:center;gap:12px}
+.sl input{flex:1;accent-color:var(--acc);height:44px}
+.sl output{flex:none;width:2.4em;text-align:center;font-size:22px;font-weight:700}
+.sl .na{font-size:14px;color:var(--mut);font-weight:400}
+textarea,input[type=text],select{width:100%;font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:76px;resize:vertical}
+.saved{font-size:13px;color:var(--ok);min-height:1.4em}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.breath{display:grid;place-items:center;height:220px;position:relative}
+.ball{width:90px;height:90px;border-radius:50%;background:var(--pre);transition:transform 4s ease-in-out,background .6s;display:grid;place-items:center}
+.breath .ph{position:absolute;bottom:4px;font-weight:700;font-size:18px}
+.plan{list-style:none;margin:0;padding:0;counter-reset:w}
+.plan>li{padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:44px 1fr;gap:12px}
+.plan .num{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--card);font-weight:700}
+.plan .cur .num,.plan>li.cur .num{background:var(--acc);color:#fff}
+.plan>li.past .num{background:var(--ok);color:#fff}
+.plan ul{margin:6px 0 8px;padding-inline-start:20px;font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin-bottom:14px}
+.stat{background:var(--card);border-radius:14px;padding:14px}
+.stat b{display:block;font-size:30px;line-height:1.1}
+.stat span{font-size:13px;color:var(--mut)}
+.find{font-size:20px;line-height:1.4;font-weight:700;margin:0 0 14px}
+.find em{font-style:normal;color:var(--acc)}
+.bars{display:grid;gap:8px}
+.br{display:grid;grid-template-columns:4.2em 1fr 3.6em;gap:8px;align-items:center;font-size:13px}
+.br .tr{display:grid;gap:3px}
+.br .tr div{height:9px;border-radius:5px}
+.p1{background:var(--pre)}.p2{background:var(--acc)}
+.leg{display:flex;gap:14px;font-size:13px;color:var(--mut);margin-bottom:8px;flex-wrap:wrap}
+.leg i{display:inline-block;width:12px;height:9px;border-radius:4px;margin-inline-end:5px;vertical-align:middle}
+.wins{list-style:none;margin:0;padding:0}
+.wins li{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.wins time{color:var(--mut);font-size:13px;margin-inline-end:8px}
+.vt{width:100%;border-collapse:collapse;font-size:14px}
+.vt th,.vt td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:start}
+.vt td.v{font-weight:700}
+.up{color:var(--acc)}.dn{color:var(--ok)}
+.sign{display:inline-block;padding:4px 10px;border-radius:999px;font-weight:700;font-size:14px}
+.status{font-size:13px;color:var(--mut);margin-top:10px}
+input[type=file]{font:inherit;font-size:15px;max-width:100%}
+.scroll{overflow-x:auto}
+.fb{display:inline-flex;align-items:center;justify-content:center;font-weight:700;min-height:44px;padding:10px 18px;border-radius:12px;background:var(--band);color:var(--bandInk);cursor:pointer;margin:0}
+.fb:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+.fb input{position:absolute;width:1px;height:1px;opacity:0}
+.rec{background:var(--acc)!important}
+audio,video{width:100%;margin-top:12px;border-radius:12px}
+video{max-height:60vh;background:#000}
+.face{width:min(100%,260px);display:block;margin:0 auto}
+.face .skin{fill:var(--card);stroke:var(--line);stroke-width:3}
+.face .feat{fill:var(--ink)}
+@keyframes nod{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+#eHead.nod{animation:nod 1.4s ease-in-out infinite}
+.face .tg{fill:none;stroke:var(--acc);stroke-width:5;transition:cx .5s,cy .5s,r .5s}
+.cue{text-align:center;font-size:20px;font-weight:700;min-height:1.6em;margin-top:6px}
+.say{text-align:center;color:var(--mut);font-size:15px;min-height:1.5em}
+@media (prefers-reduced-motion:reduce){.face .tg{transition:none}#eHead.nod{animation:none}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
+.alarm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:10px 0 4px}
+.alarm div{border-radius:14px;padding:14px;background:var(--card)}
+.alarm b{display:block;font-size:18px;margin-bottom:4px}
+.alarm .hot{background:var(--accSoft)}
+.cause{border-top:3px solid var(--band);padding-top:12px;margin-top:22px}
+.cause .lab{font-size:14px;color:var(--mut)}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:8px}
+.pair>div{background:var(--card);border-radius:14px;padding:14px}
+.pair h4{margin:0 0 6px;font-size:15px}
+.pair ul{margin:0;padding-inline-start:20px;font-size:15px}
+.scale{display:flex;height:34px;border-radius:10px;overflow:hidden;margin:8px 0;font-size:13px;font-weight:700;color:#fff}
+.scale span{display:grid;place-items:center}
+.go{font:inherit;font-weight:700;color:var(--acc);background:none;border:0;padding:8px 0;min-height:44px;cursor:pointer;text-decoration:underline}
+.tr-item{border-bottom:1px solid var(--line);padding:12px 0}
+.tr-item:last-child{border:0}
+.tr-item dl{margin:6px 0 0;display:grid;grid-template-columns:7em 1fr;gap:4px 10px;font-size:15px}
+.tr-item dt{color:var(--mut)}.tr-item dd{margin:0}
+@media (prefers-reduced-motion:reduce){.ball{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>はじめての人と話す練習</h1>
+<p class="sub">知らない人に少しずつ慣れていく、8週間の練習帳</p>
+<nav role="tablist">
+<button role="tab" data-v="today" aria-selected="true">今日</button>
+<button role="tab" data-v="ready" aria-selected="false">話す前に</button>
+<button role="tab" data-v="note" aria-selected="false">考え方ノート</button>
+<button role="tab" data-v="eye" aria-selected="false">目線</button>
+<button role="tab" data-v="voice" aria-selected="false">録音・声</button>
+<button role="tab" data-v="prog" aria-selected="false">進み具合</button>
+<button role="tab" data-v="learn" aria-selected="false">しくみと対策</button>
+<button role="tab" data-v="plan" aria-selected="false">プラン全体</button>
+</nav>
+</div></header>
+<main class="wrap">
+
+<section id="today">
+<div class="wk" id="wkCard"></div>
+<h2 id="dayTitle">今日の課題</h2>
+<div class="card"><ul class="tasks" id="tasks"></ul>
+<p class="mut" style="margin:8px 0 0">右の数字は、この7日間でできた回数と目標。全部そろったら次の週へ。</p>
+<div id="nextBox"></div></div>
+
+<h2>ひとこと記録</h2>
+<div class="card">
+<p class="mut">挑戦した日に。予想と実際を比べるのが、この練習のいちばん大事なところです。</p>
+<label for="pred">話す前に予想した緊張</label>
+<div class="sl"><input type="range" id="pred" min="0" max="10" step="1"><output id="predO">-</output></div>
+<label for="act">実際の緊張（いちばん高かったとき）</label>
+<div class="sl"><input type="range" id="act" min="0" max="10" step="1"><output id="actO">-</output></div>
+<label for="fat">話したあとの疲れ</label>
+<div class="sl"><input type="range" id="fat" min="0" max="10" step="1"><output id="fatO">-</output></div>
+<label for="good">うまくいったこと・気づいたこと</label>
+<textarea id="good" placeholder="例：コンビニで「温めお願いします」と言えた。声は少し震えたけど伝わった。"></textarea>
+<label>できたポイント（当てはまるものを全部）</label>
+<p class="mut" style="margin:0 0 8px">0点か100点かで振り返らず、できた部分を数えます。</p>
+<div class="chips" id="pts"></div>
+<div class="row" style="margin-top:10px"><button class="btn ghost" id="clearLog" type="button">今日の数値を消す</button><span class="saved" id="saved"></span></div>
+</div>
+
+<h2>終わったあとの5分ふり返り</h2>
+<div class="card">
+<p class="mut">話したあとに失敗を何度も思い返すと、緊張も疲れも強くなります。ふり返りは5分だけ、3行で書いたら閉じましょう。</p>
+<div class="row"><button class="btn" id="pStart" type="button">5分はじめる</button><b id="pClock" style="font-size:22px;font-variant-numeric:tabular-nums" aria-live="polite"></b></div>
+<label for="p1">起きたこと（事実だけ）</label>
+<input type="text" id="p1" placeholder="例：初対面の2人に自己紹介した。途中で一度言葉に詰まった。">
+<label for="p2">できたこと</label>
+<input type="text" id="p2" placeholder="例：最後まで言い切れた。名前は覚えてもらえた。">
+<label for="p3">次に1つだけ試すこと</label>
+<input type="text" id="p3" placeholder="例：最初のひと言をメモしておく。">
+<div class="row" style="margin-top:12px"><button class="btn" id="pSave" type="button">保存して閉じる</button><span class="saved" id="pMsg"></span></div>
+<p class="tip" id="pDone" hidden>ふり返りはここまでです。また思い返しそうになったら、心の中で「もう書いた」と言って、体を動かすか別のことに注意を移しましょう。</p>
+</div>
+</section>
+
+<section id="ready" hidden>
+<h2>話す前の1分</h2>
+<div class="grid2">
+<div class="card">
+<h3>長く吐く呼吸</h3>
+<p class="mut">4秒で吸って、8秒かけて吐く。これを3回。吐く息を長くすると体が落ち着く方向へ切り替わります。</p>
+<div class="breath"><div class="ball" id="ball"></div><div class="ph" id="ph">準備OK</div></div>
+<div class="row"><button class="btn" id="bStart" type="button">はじめる</button><button class="btn ghost" id="bStop" type="button">やめる</button></div>
+</div>
+<div class="card">
+<h3>1行目とPREPメモ</h3>
+<p class="mut">結論を先に決めておくと、頭が真っ白になっても戻る場所があります。結論→理由→具体例→もう一度結論。今日の日付で保存されます。</p>
+<label for="m0">最初のひと言</label>
+<input type="text" id="m0" placeholder="例：はじめまして、○○です。">
+<label for="m1">結論（いちばん言いたいこと）</label><input type="text" id="m1" placeholder="例：この案に賛成です。">
+<label for="m2">理由</label><input type="text" id="m2" placeholder="例：作業が半分になるからです。">
+<label for="m3">具体例</label><input type="text" id="m3" placeholder="例：先月の集計は2日かかりましたが…">
+<p class="mut" style="margin-top:10px">最後に：<b id="mEnd">結論をもう一度</b></p>
+<div class="saved" id="mSaved"></div>
+</div>
+</div>
+<h2>メモ（安全策）を少しずつ減らす</h2>
+<div class="card">
+<p>原稿の丸読み、早口で終わらせる、目をそらす、といった「失敗しないための安全策」は、その場は楽でも「これがないと話せない」という思い込みを残します。慣れてきたら1段ずつ減らしていきます。</p>
+<p class="mut" style="margin:0 0 8px">今日はどの段階で話しましたか？</p>
+<div class="chips" id="lv"></div>
+<p class="mut" id="lvHist" style="margin:10px 0 0"></p>
+</div>
+<h2>考え方の切り替え</h2>
+<div class="grid2">
+<div class="card"><h3>「よく見られる」より「相手を知る」</h3><p>自分がどう見えているかに注意が向くほど、緊張は上がります。会う前に「この人について1つ知る」と決め、注意を相手の話に向け直します。</p></div>
+<div class="card"><h3>知らない人を「少し知っている人」に</h3><p>本番の前に、天気や移動のことなど、どうでもいい話を一往復しておく。それだけで相手は「知らない人」ではなくなります。</p></div>
+<div class="card"><h3>緊張したまま話してOK</h3><p>緊張をゼロにするのが目標ではありません。声が震えても、言葉に詰まっても、伝わったなら成功です。</p></div>
+<div class="card"><h3>疲れへの備え</h3><p>人と話す予定のあとに、5〜10分ひとりで休む時間を先に入れておく。疲れは「頑張った量」の印で、慣れると減っていきます。</p></div>
+</div>
+</section>
+
+<section id="eye" hidden>
+<h2>目を見て話す練習</h2>
+<div class="card">
+<p>知らない人の目を見ると「見られている、評価されている」と感じて報知器が鳴りやすくなります。いきなり目をじっと見る必要はありません。</p>
+<ul style="margin:0;padding-inline-start:20px">
+<li><b>見る場所</b>：目と目の間（眉間）や鼻のあたりで十分。相手からは目が合っているように見えます。</li>
+<li><b>三角ゾーン</b>：左目→右目→口元をゆっくり回すと、じっと見つめる感じにならず自然です。</li>
+<li><b>長さ</b>：1回3〜5秒が目安。文の終わり（「〜です」）で目を合わせ、考えるときは外してOK。</li>
+<li><b>聞くとき多め</b>：聞いている間は長めに、自分が話す間は短めでも自然に見えます。</li>
+</ul>
+<h3 style="margin-top:14px">相手が無表情・威圧的なとき</h3>
+<ul style="margin:0;padding-inline-start:20px">
+<li>相手の硬い表情は、あなたへの評価とは限りません。疲れている、考えている、もともとそういう顔、のことも多い（深読みに注意）。</li>
+<li>相手の反応で話し方を変えない。決めておいた結論まで、同じ速さで言い切る。</li>
+<li>目線は眉間のままでOK。表情を読もうとして目をのぞき込まない。</li>
+<li>話す前に長く吐く呼吸を1回。早口になりかけたら、文の終わりで一拍おく。</li>
+</ul>
+</div>
+
+<h2>三角ゾーンのドリル（1分）</h2>
+<div class="card">
+<p class="mut">光る場所を見ながら、下の文を声に出して言います。画面の顔を相手だと思って。相手の態度が変わっても、<b>同じ速さ・同じ声の大きさ</b>で続けるのが目標です。</p>
+<label for="eMood">聞き手のタイプ</label>
+<select id="eMood"><option value="listen">うなずいて聞いてくれる人</option><option value="flat">無表情な人</option><option value="bored">興味がなさそうな人</option><option value="stern">威圧的な人</option><option value="mix">いろいろ（途中で変わる）</option></select>
+<svg class="face" viewBox="0 0 200 220" aria-label="練習用の顔">
+<g id="eHead">
+<ellipse class="skin" cx="100" cy="110" rx="78" ry="98"/>
+<ellipse class="feat" id="eL" cx="70" cy="95" rx="8" ry="6"/><ellipse class="feat" id="eR" cx="130" cy="95" rx="8" ry="6"/>
+<path id="eBrow" d="M62 78q8-6 18 0M120 78q10-6 18 0" stroke="var(--ink)" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M100 105l-6 24h12" stroke="var(--ink)" stroke-width="3" fill="none"/>
+<path id="eMouth" d="M80 158q20 14 40 0" stroke="var(--ink)" stroke-width="4" fill="none" stroke-linecap="round"/>
+</g>
+<circle class="tg" id="tg" cx="100" cy="95" r="0"/>
+</svg>
+<div class="cue" id="eCue">準備OK</div>
+<div class="say" id="eSay"></div>
+<p class="mut" id="eMoodTip" style="text-align:center;margin-top:6px"></p>
+<p class="mut" id="eDrills" style="text-align:center;margin:0"></p>
+<div class="row" style="justify-content:center;margin-top:10px"><button class="btn" id="eStart" type="button">はじめる</button><button class="btn ghost" id="eStop" type="button">やめる</button></div>
+</div>
+
+<h2>実際の場面でのステップ</h2>
+<div class="card"><ul class="tasks" id="eTasks"></ul>
+<p class="mut" style="margin:8px 0 0">上から順に。楽にできるようになったら次の段へ。数字はこの7日間の回数と目安です。</p></div>
+
+<h2>自撮りで練習</h2>
+<div class="card">
+<label for="lkP" style="margin-top:0">録画の前に：自分はどれくらい緊張して<b>見える</b>と思う？</label>
+<div class="sl"><input type="range" id="lkP" min="0" max="10" step="1" value="5"><output id="lkPO">5</output></div>
+<p class="mut" style="margin:0 0 12px">0＝落ち着いて見える、10＝とても緊張して見える。話す前の感覚で決めてください。</p>
+<p>スマホの前面カメラで、<b>レンズを相手の目だと思って</b>30秒ほど話します（PREPメモを使うと話しやすい）。見返して、目線がどれくらい保てたかを自分で採点します。録画はこの端末の中だけで再生し、保存はしません。</p>
+<div class="row">
+<label class="fb">自撮りで録画する<input type="file" id="ecap" accept="video/*" capture="user"></label>
+<label class="fb">動画ファイルを選ぶ<input type="file" id="ef" accept="video/*"></label>
+</div>
+<video id="eVid" controls playsinline hidden></video>
+<div id="eRate" hidden>
+<label for="lkA">見返して：他人が見たら、どれくらい緊張して見える？</label>
+<div class="sl"><input type="range" id="lkA" min="0" max="10" step="1" value="5"><output id="lkAO">5</output></div>
+<p class="mut" style="margin:0 0 4px">初めて見る人の動画だと思って、外から見えることだけで採点します。</p>
+<p class="find" id="lkRes" style="font-size:17px;margin:8px 0 0"></p>
+<label for="eScore">レンズ（相手の目）を見られた割合</label>
+<div class="sl"><input type="range" id="eScore" min="0" max="10" step="1" value="5"><output id="eScoreO">5</output></div>
+<p class="mut" style="margin:0">0＝ほとんど見られない、5＝半分くらい、10＝ほぼずっと</p>
+<label for="eNote">気づいたこと</label>
+<input type="text" id="eNote" placeholder="例：考えるときに下を見る癖がある。文の終わりは見られた">
+<div class="row" style="margin-top:12px"><button class="btn" id="eSave" type="button">採点を保存</button><button class="btn ghost" id="eVoice" type="button">この録画の声も解析する</button><span class="saved" id="eMsg"></span></div>
+</div>
+</div>
+<div class="card"><h3>自撮り練習の記録</h3><p class="mut" id="lkSum" style="margin:0 0 8px"></p><div class="bars" id="eHist"></div></div>
+</section>
+
+<section id="voice" hidden>
+<h2>声のセルフチェック</h2>
+<div class="card">
+<p>スマホのボイスメモなどで<b>30〜60秒</b>話した録音を選ぶと、話す速さ・間・声の高さ・声の揺れ・大きさを数値にします。最初に、<b>リラックスしているとき</b>の録音を「基準」にしてください。毎回だいたい同じ内容（自己紹介など）を、同じくらいの距離で録ると比べやすくなります。</p>
+<p class="mut">録音はこの端末の中だけで解析し、保存するのは数値だけです。診断ではなく、自分の基準との違いを見る目安です。</p>
+<h3 style="margin-top:14px">1. 何を録る？</h3>
+<div class="chips" id="kinds"></div>
+<div class="tip" id="kHint" style="margin-top:12px"></div>
+<div class="card" style="background:var(--bg);border:2px solid var(--line);margin-top:12px"><div id="kBody" style="font-size:17px;line-height:1.8"></div>
+<div class="row" style="margin-top:10px"><button class="btn ghost" id="kNext" type="button">別のお題</button><button class="btn ghost" id="kTimer" type="button">タイマー開始</button><span id="kT" style="font-size:22px;font-weight:700"></span></div></div>
+<p class="mut">おすすめの順番：①リラックスしているときに台本を読んで「基準」にする ②練習や本番の前後に同じ台本を読む ③慣れてきたら自己紹介やアドリブも（種類ごとに最初の1回が基準になります）。</p>
+<h3 style="margin-top:14px">2. 録音する</h3>
+<div class="row">
+<button class="btn" id="micBtn" type="button" hidden>マイクで録音する</button>
+<label class="fb" id="capL">マイクで録音する<input type="file" id="vcap" accept="audio/*" capture></label>
+<label class="fb">録音ファイルを選ぶ<input type="file" id="vf" accept="audio/*,video/*,.m4a,.mp3,.wav,.aac,.ogg,.webm,.mov,.mp4"></label>
+</div>
+<p class="mut" id="micNote" style="margin-top:8px">「マイクで録音する」を押すと、スマホでは録音アプリが開きます。パソコンやiPhoneではファイル選択になることがあるので、そのときはボイスメモなどで録ってから「録音ファイルを選ぶ」を使ってください。</p>
+<p id="vName" class="mut" style="margin:6px 0 0"></p>
+<audio id="vPlay" controls hidden></audio>
+<h3 style="margin-top:14px">3. 解析する</h3>
+<label for="vl">いつの録音？</label>
+<select id="vl"><option>リラックス時（基準向け）</option><option>練習前</option><option>練習後</option><option>本番の前</option><option>その他</option></select>
+<div class="row" style="margin-top:12px"><button class="btn" id="vGo" type="button">解析する</button><span class="saved" id="vMsg"></span></div>
+</div>
+<div id="vRes"></div>
+<h2>これまでの録音</h2>
+<div class="card" id="vList"><p class="mut">まだ録音はありません。</p></div>
+</section>
+
+<section id="note" hidden>
+<h2>考え方ノート</h2>
+<div class="card">
+<p>緊張した場面のあと、頭に浮かんだ言葉を書き出して、別の見方を探します。認知行動療法の「思考記録」をもとにした書き方です。</p>
+<label for="tk">何について書く？</label>
+<select id="tk"><option value="now">最近の場面</option><option value="past">昔の失敗の記憶</option></select>
+<label for="t1" id="t1L">どんな場面だった？</label><textarea id="t1" placeholder="例：初対面の人が多い打ち合わせで、自己紹介の番が回ってきた"></textarea>
+<label for="t2" id="t2L">頭に浮かんだ言葉（自動思考）</label><textarea id="t2" placeholder="例：変な人だと思われる。うまく話さないといけない"></textarea>
+<label for="tb">そのときの緊張</label>
+<div class="sl"><input type="range" id="tb" min="0" max="10" step="1" value="7"><output id="tbO">7</output></div>
+<label>当てはまりそうな考え方のクセ</label>
+<div class="chips" id="tds"></div>
+<label for="t3" id="t3L">実際はどうだった？（事実）</label><textarea id="t3" placeholder="例：声は震えたけど、名前と担当は言えた。誰も笑っていなかった"></textarea>
+<label for="t4" id="t4L">別の見方（友だちに言うなら？）</label><textarea id="t4" placeholder="例：緊張は伝わったかもしれないけど、それで評価は決まらない。伝えることは伝えた"></textarea>
+<label for="ta">書いたあとの緊張・モヤモヤ</label>
+<div class="sl"><input type="range" id="ta" min="0" max="10" step="1" value="5"><output id="taO">5</output></div>
+<div class="row" style="margin-top:12px"><button class="btn" id="tSave" type="button">保存する</button><span class="saved" id="tMsg"></span></div>
+</div>
+<div class="card"><h3>考え方のクセ</h3><dl id="dHelp" style="margin:0;display:grid;grid-template-columns:8.5em 1fr;gap:6px 10px;font-size:15px"></dl></div>
+<h2>これまでのノート</h2>
+<div class="card" id="tList"></div>
+</section>
+
+<section id="learn" hidden>
+<h2>あがり症のしくみ</h2>
+<div class="card">
+<p>人前で緊張するのは、危険に備える体の反応（闘争・逃走反応）です。心臓が速くなる、声が震える、頭が真っ白になるのは、体が「逃げるか戦うか」の準備をしているから。反応そのものは正常で、壊れているわけではありません。</p>
+<p>あがり症は、この反応が<b>感度の高すぎる火災報知器</b>のようになった状態です。トーストを焼いた煙でも鳴ってしまう。</p>
+<div class="alarm">
+<div><b>家族・親しい2〜3人</b>報知器は鳴らない。普通に話せる。</div>
+<div class="hot"><b>知らない人がいる場</b>「評価されるかも」という煙に反応して鳴る。ろれつが回らない、言葉が出ない、あとでぐったり。</div>
+</div>
+<p style="margin-top:10px">あなたの場合、報知器が反応している煙は<b>人数ではなく「知らない人からの評価」</b>です。だから、知らない人を少しずつ「知っている人」に変え、知らない人との小さなやりとりで「鳴っても大丈夫だった」経験を重ねるのが中心の対策になります。</p>
+<div class="tip"><b>目標は緊張ゼロではなく「緊張していても話せる」こと。</b>報知器を外すのではなく、感度を少しずつ調整します。</div>
+</div>
+
+<h2>3つの原因と対策</h2>
+<p class="mut">原因は一つとは限らず、たいてい重なっています。</p>
+
+<div class="cause">
+<div class="lab">原因 1</div>
+<h3>過去の失敗の記憶と思い込み</h3>
+<p>人前でうまく話せなかった、笑われた、という経験から「自分は人前で話すと失敗する」という思い込みができ、似た場面で報知器が鳴りやすくなります。</p>
+<div class="pair">
+<div><h4>こう出やすい</h4><ul><li>話す前から「また失敗する」と予想する</li><li>昔の場面が頭に浮かぶ</li><li>話す場面を避けたくなる</li></ul></div>
+<div><h4>対策</h4><ul><li>昔の失敗を、今の自分の目で書き直す</li><li>予想と実際の緊張を記録して比べる（予想は外れることが多い）</li><li>小さな場面から少しずつ慣れる</li></ul>
+<button class="go" data-go="note" data-kind="past" type="button">昔の失敗を書き直す</button></div>
+</div>
+</div>
+
+<div class="cause">
+<div class="lab">原因 2</div>
+<h3>自分を追い込む考え方のクセ</h3>
+<p>出来事そのものではなく、その受け止め方が気持ちを決めます（ABC理論：出来事→受け止め方→気持ち）。「うまく話すべき」「一度も噛んではいけない」と考えるほど、少しの言い間違いが大失敗に見えます。</p>
+<p>実際のスピーチや会話は、0点か100点かではありません。</p>
+<div class="scale" aria-label="0点と100点の間に1点から99点の幅がある"><span style="flex:1;background:var(--mut)">0</span><span style="flex:14;background:var(--ok)">ほとんどの会話は 1〜99点</span><span style="flex:1;background:var(--mut)">100</span></div>
+<div class="pair">
+<div><h4>こう出やすい</h4><ul><li><b>べき思考</b>：うまく話さなければ</li><li><b>白黒思考</b>：噛んだら全部失敗</li><li><b>深読み</b>：相手は変だと思っているはず</li><li>話したあと、ダメだった所ばかり思い返して疲れる</li></ul></div>
+<div><h4>対策</h4><ul><li>頭に浮かんだ言葉を書き出し、事実と別の見方を探す</li><li>振り返りでは「できたポイント」を数える</li><li>目的を「よく見られる」から「相手を知る」へ</li></ul>
+<button class="go" data-go="note" data-kind="now" type="button">考え方ノートを書く</button></div>
+</div>
+</div>
+
+<div class="cause">
+<div class="lab">原因 3</div>
+<h3>経験が少なく、話し方の型がない</h3>
+<p>知らない人と話す機会が少ないと、何から言えばいいかの型が身につかず、「言葉が出てこない」が起きやすくなります。これは性格ではなく、練習量の問題です。</p>
+<div class="pair">
+<div><h4>こう出やすい</h4><ul><li>頭が真っ白になる</li><li>話がまとまらず、焦って早口になる</li></ul></div>
+<div><h4>対策</h4><ul><li><b>PREP</b>で話す：結論→理由→具体例→結論</li><li>最初のひと言と結論だけは先に決めておく</li><li>話す前に長く吐く呼吸で、体の反応を落ち着かせる</li><li>短いやりとりを数多くこなす</li></ul>
+<button class="go" data-go="ready" type="button">PREPメモを作る</button></div>
+</div>
+</div>
+
+<h2>このアプリでの使い方</h2>
+<div class="card"><ol style="margin:0;padding-inline-start:20px">
+<li><b>話す前</b>：呼吸を3回、最初のひと言と結論をメモ</li>
+<li><b>話す</b>：緊張していてOK。相手について1つ知ることに注意を向ける</li>
+<li><b>話したあと</b>：予想と実際の緊張、できたポイントを記録。ふり返りは5分・3行で閉じる</li>
+<li><b>慣れてきたら</b>：メモや安全策を1段ずつ減らし、自撮りで「外からの見え方」を確かめる</li>
+<li><b>引きずったとき</b>：考え方ノートに書いて、別の見方を探す</li>
+<li><b>週ごと</b>：課題がそろい、予想より実際が低い日が増えたら次の週へ</li>
+</ol></div>
+<p class="mut" style="margin-top:16px">根拠について：あがり症（社交不安）への対策で、研究による裏付けがいちばん多いのは認知行動療法（考え方の見直しと、段階的に慣れる練習）です。催眠療法は社交不安への効果を示す研究が少ないため、このアプリでは取り入れていません。話し方教室などがうたう改善率の数字は、第三者が確かめたものではない場合があります。</p>
+</section>
+
+<section id="prog" hidden>
+<h2>進み具合</h2>
+<p class="find" id="finding"></p>
+<div class="stats" id="stats"></div>
+<div class="card">
+<h3>予想と実際の緊張（最近の記録）</h3>
+<div class="leg"><span><i class="p1"></i>予想</span><span><i class="p2"></i>実際</span><span>右端は疲れ</span></div>
+<div class="bars" id="bars"></div>
+</div>
+<div class="card"><h3>できたことリスト</h3><ul class="wins" id="wins"></ul></div>
+</section>
+
+<section id="plan" hidden>
+<h2>8週間の流れ</h2>
+<p class="mut">カレンダー通りに進まなくて大丈夫です。今の週が楽になってきたら次へ。きつすぎたら前の週に戻っても構いません。</p>
+<ol class="plan" id="planList"></ol>
+<p class="mut" style="margin-top:20px">日常生活に大きく支障がある、気分の落ち込みが続くなどのときは、心療内科やカウンセラーに相談するのも一つの方法です。この練習は認知行動療法の「段階的に慣れる」考え方を参考にしています。</p>
+</section>
+
+<p class="status" id="status">読み込み中…</p>
+</main>
+
+<script>
+{
+const WEEKS=[
+{t:"観察と土台",g:"自分の緊張のパターンを知り、短いひと言から始める。",tip:"緊張は危険のサインではなく、体の準備運動です。下げようとせず、そのままで話してOK。",k:[
+["w1a","店員さんに「ありがとうございます」をはっきり言う",5],["w1b","緊張した場面と、そのとき頭に浮かんだ言葉をメモ",3],["w1c","寝る前に今日の記録をつける",5]]},
+{t:"ひと言プラス",g:"決まったひと言を、慣れない相手に足していく。",tip:"短くて決まった言葉ほど練習に向いています。うまく言えたかより「言ったかどうか」を数えます。",k:[
+["w2a","レジでひと言足す（「袋いりません」「温めお願いします」など）",5],["w2b","店員さんに場所を聞く（「○○はどこですか」）",3],["w2c","予想の緊張と実際の緊張を記録して比べる",3]]},
+{t:"質問をひとつ",g:"知らない人に、自分から質問を1つする。",tip:"質問をすると、話す量は相手の側に移ります。自分は聞く役でいい。",k:[
+["w3a","お店でおすすめや違いを聞く",3],["w3b","受付・窓口で確認の質問をする",2],["w3c","あまり話さない人（職場・近所）に質問を1つ",2]]},
+{t:"少し知っている人にする",g:"本番の前の雑談で、初対面を「少し知っている人」に変える。",tip:"中身のない雑談で十分です。「今日は寒いですね」の一往復が、あとの会話の足場になります。",k:[
+["w4a","会議や集まりの前に、1人と雑談（天気・移動・近況）",3],["w4b","相手の名前を覚えて、会話の中で1回呼ぶ",2],["w4c","話す前に「1行目＋3つのポイント」をメモ",3]]},
+{t:"往復を増やす",g:"ひと言で終わらず、2〜3往復つづける。",tip:"相手の答えに「〜なんですね」と返すだけで、次の質問は自然に浮かびます。",k:[
+["w5a","慣れない人と2〜3往復の会話",3],["w5b","お店や窓口に電話で問い合わせる",1],["w5c","「〜なんですね」と返して、もう1つ聞く",3],["w5d","メモをキーワードだけにして話す",2]]},
+{t:"目的を切り替える",g:"「よく見られる」から「相手を知る」へ。",tip:"自分の見え方に注意が向いていると気づいたら、相手の表情や話の中身に注意を戻します。",k:[
+["w6a","会話の前に「この人について1つ知る」と決める",3],["w6b","相手について知ったことを1つ記録する",3],["w6c","話している最中、注意を相手に戻す",3],["w6d","安全策（丸読み・早口・目をそらす）を1つやめて話す",2]]},
+{t:"初対面がいる場で話す",g:"知らない人がいる場で、短く1回発言する。",tip:"発言は短くて構いません。1行目だけ決めて、呼吸してから話し始めます。",k:[
+["w7a","知らない人がいる会議・集まりで1回発言（短くてOK）",2],["w7b","発言の前に、呼吸と1行目だけ決める（全文の原稿は書かない）",2],["w7c","終わったら5分ふり返りを書いて閉じる",2]]},
+{t:"仕上げと続け方",g:"ここまでの変化を確かめ、続け方を決める。",tip:"慣れは続けると保たれます。週に1回だけでも、知らない人と話す機会を残しておきましょう。",k:[
+["w8a","初対面の人がいる場で、短い自己紹介か感想を言う",2],["w8b","8週間の記録を見返し、予想と実際の差を確かめる",1],["w8c","これからも続ける「週1回の挑戦」を決めて書く",1]]}
+];
+const BREATH=["br","話す前の呼吸（4秒吸って8秒吐く×3）",5];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const ymd=d=>d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate());
+const fmt=k=>(+k.slice(4,6))+"/"+(+k.slice(6,8));
+const today=()=>ymd(new Date());
+const LS="agari-plan-v1";
+let docs={},db=null,uid=null,synced=false;
+try{docs=JSON.parse(localStorage.getItem(LS)||"{}")||{}}catch(e){docs={}}
+const cache=()=>{try{localStorage.setItem(LS,JSON.stringify(docs))}catch(e){}};
+const setStatus=t=>{$("#status").textContent=t};
+
+const pend={},busy={};
+async function flush(id){
+  if(busy[id]||!db||!uid)return;
+  busy[id]=true;
+  try{while(pend[id]!==undefined){const v=pend[id];delete pend[id];
+    const ref=db.doc("data/users/"+uid+"/"+id);
+    if(v===null)await ref.delete();else await ref.set(v);}
+    setStatus("保存しました（どの端末からでも見られます）");
+  }catch(e){setStatus("サーバーに保存できませんでした。この端末には残っています。")}
+  busy[id]=false;
+}
+function save(id,v){docs[id]=v;cache();pend[id]=v===undefined?null:v;if(v===undefined)delete docs[id],cache();flush(id)}
+
+const settings=()=>docs.settings||{week:1};
+const curW=()=>Math.min(8,Math.max(1,settings().week||1));
+const day=k=>docs["d"+k]||{date:k,done:{}};
+function putDay(k,o){o.date=k;o.at=Date.now();save("d"+k,o)}
+function last7(){const a=[];const d=new Date();for(let i=0;i<7;i++){a.push(ymd(d));d.setDate(d.getDate()-1)}return a}
+function count7(id){return last7().filter(k=>day(k).done&&day(k).done[id]).length}
+
+function renderToday(){
+  const w=curW(),W=WEEKS[w-1];
+  $("#wkCard").innerHTML=`<div class="n">第${w}週 / 8週</div><h3>${W.t}</h3><p>${W.g}</p><div class="tip" style="background:rgba(255,255,255,.12);color:inherit">${W.tip}</div>`;
+  const d=new Date();$("#dayTitle").textContent=`今日の課題（${d.getMonth()+1}月${d.getDate()}日）`;
+  const dd=day(today()).done||{};
+  const list=[...W.k,BREATH];
+  $("#tasks").innerHTML=list.map(([id,t,n])=>{const c=count7(id);
+    return `<li><button class="chk" data-id="${id}" aria-pressed="${!!dd[id]}" aria-label="${t}">${dd[id]?"✓":""}</button><span class="t">${t}</span><span class="cnt"><b>${c}</b>/${n}<span class="dots">${Array.from({length:n},(_,i)=>`<i class="${i<c?"on":""}"></i>`).join("")}</span></span></li>`}).join("");
+  const all=W.k.every(([id,,n])=>count7(id)>=n);
+  $("#nextBox").innerHTML=all&&w<8?`<div class="tip"><b>今週の目標がそろいました。</b> 緊張が「予想より低い」日が増えてきたら次へ進みましょう。<div style="margin-top:8px"><button class="btn" id="goNext" type="button">第${w+1}週へ進む</button></div></div>`:"";
+  const L=day(today());
+  for(const f of ["pred","act","fat"]){const v=L[f];$("#"+f).value=v??5;$("#"+f+"O").innerHTML=v==null?'<span class="na">未</span>':v}
+  if(document.activeElement!==$("#good"))$("#good").value=L.good||"";
+}
+$("#tasks").addEventListener("click",e=>{const b=e.target.closest(".chk");if(!b)return;
+  const k=today(),o={...day(k)};o.done={...(o.done||{})};const id=b.dataset.id;
+  if(o.done[id])delete o.done[id];else o.done[id]=true;putDay(k,o);renderToday()});
+$("#nextBox").addEventListener("click",e=>{if(e.target.id==="goNext"){setWeek(curW()+1);flash("#saved","次の週へ進みました")}});
+function setWeek(n){save("settings",{...settings(),week:n,at:Date.now()});renderAll()}
+for(const f of ["pred","act","fat"]){
+  $("#"+f).addEventListener("input",e=>{$("#"+f+"O").textContent=e.target.value});
+  $("#"+f).addEventListener("change",e=>{const k=today(),o={...day(k)};o[f]=+e.target.value;putDay(k,o);flash("#saved","保存しました")});
+}
+let gT;
+$("#good").addEventListener("input",()=>{clearTimeout(gT);gT=setTimeout(saveGood,800)});
+$("#good").addEventListener("blur",saveGood);
+function saveGood(){clearTimeout(gT);const k=today(),o={...day(k)},v=$("#good").value;if((o.good||"")===v)return;o.good=v;putDay(k,o);flash("#saved","保存しました")}
+$("#clearLog").addEventListener("click",()=>{const k=today(),o={...day(k)};delete o.pred;delete o.act;delete o.fat;putDay(k,o);renderToday();flash("#saved","数値を消しました")});
+function flash(s,t){const el=$(s);el.textContent=t;clearTimeout(el._t);el._t=setTimeout(()=>el.textContent="",2500)}
+
+function renderMemo(){const m=day(today()).memo||[];for(let i=0;i<4;i++){const el=$("#m"+i);if(document.activeElement!==el)el.value=m[i]||""}}
+let mT;
+for(let i=0;i<4;i++)$("#m"+i).addEventListener("input",()=>{clearTimeout(mT);mT=setTimeout(()=>{const k=today(),o={...day(k)};o.memo=[0,1,2,3].map(j=>$("#m"+j).value);putDay(k,o);flash("#mSaved","保存しました")},700)});
+
+let bTimer=null;
+function stopB(){clearTimeout(bTimer);bTimer=null;$("#ball").style.transform="scale(1)";$("#ph").textContent="準備OK"}
+$("#bStart").addEventListener("click",()=>{stopB();let c=0;const ball=$("#ball"),ph=$("#ph");
+  const inh=()=>{c++;ball.style.transitionDuration="4s";ball.style.transform="scale(2)";ph.textContent=`吸う（${c}/3）`;bTimer=setTimeout(exh,4000)};
+  const exh=()=>{ball.style.transitionDuration="8s";ball.style.transform="scale(1)";ph.textContent=`ゆっくり吐く（${c}/3）`;bTimer=setTimeout(()=>{if(c<3)inh();else{ph.textContent="おつかれさま";bTimer=null;
+    const k=today(),o={...day(k)};o.done={...(o.done||{})};if(!o.done.br){o.done.br=true;putDay(k,o);renderToday()}}},8000)};
+  inh()});
+$("#bStop").addEventListener("click",stopB);
+
+function renderProg(){
+  const keys=Object.keys(docs).filter(k=>/^d\d{8}$/.test(k)).sort();
+  const days=keys.map(k=>docs[k]);
+  let tries=0;for(const d of days)for(const id in (d.done||{}))if(id!=="br"&&id!=="post")tries++;
+  const both=days.filter(d=>d.pred!=null&&d.act!=null);
+  const gap=both.length?both.reduce((s,d)=>s+(d.pred-d.act),0)/both.length:null;
+  const recent=both.slice(-5),fat=days.filter(d=>d.fat!=null);
+  const avg=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:null;
+  const actFirst=avg(both.slice(0,5).map(d=>d.act)),actLast=avg(recent.map(d=>d.act));
+  let f;
+  if(both.length<3)f="記録が3日分たまると、予想と実際の差がここに出ます。";
+  else if(gap>0.4)f=`実際の緊張は、予想より平均<em>${gap.toFixed(1)}</em>低い。思っているほど悪くならないことが多いようです。`;
+  else if(gap<-0.4)f=`実際の緊張が予想より平均${(-gap).toFixed(1)}高め。今の週は少しきついかもしれません。一つ前の週に戻すのも手です。`;
+  else f="予想と実際の緊張はほぼ同じ。予想が正確になってきています。";
+  $("#finding").innerHTML=f;
+  const fa=avg(fat.slice(-5).map(d=>d.fat));
+  $("#stats").innerHTML=[[`第${curW()}週`,"今いる週"],[tries,"挑戦した回数（合計）"],[days.filter(d=>d.pred!=null||d.act!=null||d.good).length,"記録した日"],
+    [actLast==null?"-":actLast.toFixed(1),"実際の緊張（最近5回の平均）"+(both.length>=8?`／はじめは${actFirst.toFixed(1)}`:"")],[fa==null?"-":fa.toFixed(1),"疲れ（最近5回の平均）"],[days.reduce((s,d)=>s+((d.pts||[]).length),0),"できたポイント（合計）"],[Object.keys(docs).filter(k=>/^t\d+$/.test(k)).length,"考え方ノート"]]
+    .map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
+  const rows=days.filter(d=>d.pred!=null||d.act!=null).slice(-21);
+  $("#bars").innerHTML=rows.length?rows.map(d=>`<div class="br"><span>${fmt(d.date)}</span><div class="tr"><div class="p1" style="width:${(d.pred??0)*10}%"></div><div class="p2" style="width:${(d.act??0)*10}%"></div></div><span>${d.pred??"-"}→${d.act??"-"} ・${d.fat??"-"}</span></div>`).join(""):'<p class="mut">まだ記録がありません。</p>';
+  const w=days.filter(d=>d.good&&d.good.trim()).reverse();
+  $("#wins").innerHTML=w.length?w.map(d=>`<li><time>${fmt(d.date)}</time>${esc(d.good)}</li>`).join(""):'<li class="mut">「うまくいったこと」に書いた内容がここにたまっていきます。</li>';
+}
+
+function renderPlan(){const c=curW();
+  $("#planList").innerHTML=WEEKS.map((W,i)=>{const n=i+1;return `<li class="${n===c?"cur":n<c?"past":""}"><span class="num">${n}</span><div><h3>${W.t}${n===c?"（いまここ）":""}</h3><p class="mut" style="margin:0">${W.g}</p><ul>${W.k.map(([,t,x])=>`<li>${t}（週${x}回）</li>`).join("")}</ul>${n!==c?`<button class="btn ghost" data-w="${n}" type="button">この週にする</button>`:""}</div></li>`}).join("")}
+$("#planList").addEventListener("click",e=>{const b=e.target.closest("[data-w]");if(b){setWeek(+b.dataset.w);show("today")}});
+
+/* ---- voice ---- */
+const M=[["rate","話す速さ","回/秒","音のまとまりの数。緊張すると速くなりやすい",0.15,1],
+["pause","間の多さ","回/分","0.3秒以上の間。言葉に詰まると増えやすい",0.3,1],
+["pitch","声の高さ","Hz","緊張すると上がりやすい",null,1],
+["jit","声の揺れ","半音","細かい上下。震えると大きくなる",0.3,1],
+["range","抑揚","半音","高さの幅。緊張すると平坦になりやすい",0.25,-1],
+["vol","声の大きさ","dB","録る距離で変わるので目安",null,-1]];
+function median(a){if(!a.length)return 0;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2}
+function pct(a,p){const s=[...a].sort((x,y)=>x-y);return s[Math.min(s.length-1,Math.floor(p*s.length))]}
+async function analyze(file){
+  const AC=window.AudioContext||window.webkitAudioContext;const ctx=new AC();
+  const ab=await ctx.decodeAudioData(await file.arrayBuffer());try{ctx.close()}catch(e){}
+  const sr0=ab.sampleRate,raw=ab.getChannelData(0),f=Math.max(1,Math.round(sr0/12000)),sr=sr0/f;
+  const N=Math.min(Math.floor(raw.length/f),Math.floor(sr*90));
+  const x=new Float32Array(N);for(let i=0;i<N;i++){let s=0;for(let j=0;j<f;j++)s+=raw[i*f+j]||0;x[i]=s/f}
+  const fl=Math.round(sr*0.04),hop=Math.round(sr*0.02),minL=Math.floor(sr/400),maxL=Math.ceil(sr/70);
+  const db=[],f0=[];
+  for(let s=0;s+fl+maxL<N;s+=hop){let e=0;for(let i=0;i<fl;i++)e+=x[s+i]*x[s+i];db.push(10*Math.log10(e/fl+1e-12));f0.push(0)}
+  const floor=pct(db,0.1),top=pct(db,0.95),th=floor+0.35*(top-floor);
+  const sp=db.map(v=>v>th&&top-floor>10);
+  for(let k=0;k<db.length;k++){if(!sp[k])continue;const s=k*hop;let best=0,bl=0;
+    let e0=0;for(let i=0;i<fl;i++)e0+=x[s+i]*x[s+i];
+    for(let L=minL;L<=maxL;L++){let c=0,e1=0;for(let i=0;i<fl;i++){c+=x[s+i]*x[s+i+L];e1+=x[s+i+L]*x[s+i+L]}const r=c/Math.sqrt(e0*e1+1e-12);if(r>best){best=r;bl=L}}
+    if(best>0.55)f0[k]=sr/bl}
+  const nS=sp.filter(Boolean).length;if(nS<50)throw new Error("short");
+  const dur=db.length*0.02,spT=nS*0.02;
+  let pauses=0,run=0,seen=false;for(let k=0;k<sp.length;k++){if(sp[k]){if(seen&&run>=15)pauses++;run=0;seen=true}else run++}
+  const sm=db.map((v,k)=>(db[k-1]??v)/4+v/2+(db[k+1]??v)/4);let peaks=0,last=-99;
+  for(let k=5;k<sm.length-5;k++){if(!sp[k]||k-last<4)continue;let mx=true,lo=1e9;for(let j=-5;j<=5;j++){if(j&&Math.abs(j)<=3&&sm[k+j]>sm[k])mx=false;lo=Math.min(lo,sm[k+j])}if(mx&&sm[k]-lo>3){peaks++;last=k}}
+  const vf=f0.filter(v=>v>0),med=median(vf);
+  const st=vf.map(v=>12*Math.log2(v/med));
+  let jd=[];for(let k=1;k<f0.length;k++)if(f0[k]&&f0[k-1]){const d=Math.abs(12*Math.log2(f0[k]/f0[k-1]));if(d<3)jd.push(d)}
+  return{rate:+(peaks/spT).toFixed(2),pause:+(pauses/(dur/60)).toFixed(1),pitch:Math.round(med),
+    jit:+median(jd).toFixed(2),range:+(pct(st,0.9)-pct(st,0.1)).toFixed(1),vol:+(median(db.filter((v,k)=>sp[k]))-floor).toFixed(1),sec:Math.round(dur)};
+}
+function signs(m,b){const out=[];if(!b)return null;
+  if(m.rate>b.rate*1.15)out.push("話すのが速い");
+  if(m.pause>b.pause*1.3+1)out.push("間が多い");
+  if(m.pitch>b.pitch*Math.pow(2,1.5/12))out.push("声が高い");
+  if(m.jit>b.jit*1.3)out.push("声が揺れている");
+  if(m.range<b.range*0.75)out.push("抑揚が少ない");
+  return out}
+function cmpTable(m,b){return `<div class="scroll"><table class="vt"><thead><tr><th>項目</th><th>今回</th><th>基準</th><th>見方</th></tr></thead><tbody>${M.map(([k,n,u,h])=>{
+  let cls="";if(b&&b[k]){const r=m[k]/b[k];if(r>1.1)cls="up";else if(r<0.9)cls="dn"}
+  return `<tr><td>${n}</td><td class="v ${cls}">${m[k]} <span class="mut">${u}</span></td><td>${b?b[k]:"-"}</td><td class="mut">${h}</td></tr>`}).join("")}</tbody></table></div>`}
+const vdocs=()=>Object.keys(docs).filter(k=>/^v\d+$/.test(k)).map(k=>({id:k,...docs[k]})).sort((a,b)=>b.at-a.at);
+const kindOf=r=>r.kind||"other";
+const baseId=k=>((settings().bases||{})[k])||(k==="other"?settings().base:null);
+const baseline=k=>{const id=baseId(k);return id&&docs[id]?docs[id].m:null};
+const isBase=r=>baseId(kindOf(r))===r.id;
+function setBase(k,id){save("settings",{...settings(),bases:{...(settings().bases||{}),[k]:id},...(k==="other"?{base:id}:{}),at:Date.now()})}
+const KN=k=>(KINDS[k]||["内容未設定"])[0];
+const KINDS={script:["台本を読む","声の変化を比べるのにいちばん向いています。毎回同じ文なので、違いが声だけに出ます。まずはこれを基準に。"],
+intro:["自己紹介","初対面の場でいちばん使う話。毎回ほぼ同じ内容でOK。30秒くらい。"],
+adlib:["アドリブで話す","言葉が出てこない場面の練習。お題を見て10秒考えてから、30秒話します。うまくまとまらなくてOK。"],
+opinion:["意見を言う（PREP）","会議で発言する練習。結論→理由→具体例→もう一度結論、の順で30〜60秒。"]};
+const SCRIPT="今日は、駅までの道を少し遠回りして歩きました。いつもの角を曲がらずにまっすぐ進むと、小さなパン屋があって、店の前にはあたたかい香りが広がっていました。中に入ると、店員さんが「焼きたてですよ」と声をかけてくれました。私はクロワッサンをひとつ買って、近くの公園のベンチで食べました。空は高く、風は少し冷たかったけれど、とても気持ちのいい朝でした。";
+const INTRO="次の順に話します：<br>① 名前（「はじめまして、○○です」）<br>② 仕事や普段していること<br>③ 最近はまっていること・好きなこと<br>④ 「よろしくお願いします」<br><span class=\"mut\">例：はじめまして、○○です。普段は○○の仕事をしています。最近は休みの日に散歩をするのにはまっています。どうぞよろしくお願いします。</span>";
+const ADLIB=["最近食べておいしかったもの","休みの日の過ごし方","子どものころ好きだった遊び","いま一番行ってみたい場所","最近買ってよかったもの","よく使うスマホのアプリ","好きな季節とその理由","最近ちょっと笑ったこと","朝ごはんに何を食べることが多いか","人に勧めたい本・映画・番組","最近始めたこと、始めたいこと","住んでいる街のいいところ"];
+const OPINION=["朝型と夜型、どちらがいいと思う？","旅行は計画派？行き当たりばったり派？","在宅勤務と出社、どちらがいい？","電子書籍と紙の本、どちらが好き？","会議は短いほうがいい？","休日は家で過ごす？外に出る？","メールとチャット、仕事で使うならどっち？","習いごとをするなら何をやりたい？"];
+let kind="script",kIdx=0,kTimer=null;
+function topic(){return kind==="adlib"?ADLIB[kIdx%ADLIB.length]:kind==="opinion"?OPINION[kIdx%OPINION.length]:""}
+function renderKind(){$("#kinds").innerHTML=Object.entries(KINDS).map(([k,[n]])=>`<button type="button" class="chip" data-k="${k}" aria-pressed="${k===kind}">${n}</button>`).join("");
+  $("#kHint").textContent=KINDS[kind][1];$("#kNext").hidden=!(kind==="adlib"||kind==="opinion");
+  $("#kBody").innerHTML=kind==="script"?SCRIPT:kind==="intro"?INTRO:kind==="adlib"?`お題：<b>${topic()}</b><br><span class="mut">10秒考えてから、30秒話す</span>`:`お題：<b>${topic()}</b><br><span class="mut">結論：○○だと思います → 理由：なぜなら… → 例えば… → だから○○です</span>`}
+$("#kinds").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;kind=b.dataset.k;kIdx=Math.floor(Math.random()*20);renderKind()});
+$("#kNext").addEventListener("click",()=>{kIdx++;renderKind()});
+$("#kTimer").addEventListener("click",()=>{const b=$("#kTimer");if(kTimer){clearInterval(kTimer);kTimer=null;b.textContent="タイマー開始";return}
+  const goal=kind==="script"?0:kind==="adlib"?40:kind==="intro"?30:60,t0=Date.now();b.textContent="止める";
+  const tick=()=>{const s=Math.floor((Date.now()-t0)/1000);$("#kT").textContent=kind==="adlib"&&s<10?`考える ${10-s}`:goal?`${s}秒 / ${goal}`:`${s}秒`;if(goal&&s>=goal){clearInterval(kTimer);kTimer=null;b.textContent="タイマー開始";$("#kT").textContent="おわり"}};
+  tick();kTimer=setInterval(tick,250)});
+
+function renderVoice(){const v=vdocs();
+  $("#vList").innerHTML=v.length?`<div class="scroll"><table class="vt"><thead><tr><th>日付</th><th>内容・場面</th><th>緊張サイン</th><th></th></tr></thead><tbody>${v.map(r=>{const isB=isBase(r),s=isB?null:signs(r.m,baseline(kindOf(r)));
+    return `<tr><td>${fmt(ymd(new Date(r.at)))}</td><td>${KN(kindOf(r))}<br><span class="mut">${esc(r.label)}${r.topic?"・"+esc(r.topic):""}</span></td><td>${isB?"<b>基準</b>":s?`<span class="sign" style="background:var(--${s.length>=3?"accSoft":"card"})">${s.length}/5</span> <span class="mut">${esc(s.join("・"))}</span>`:"-"}</td><td class="row" style="gap:6px">${isB?"":`<button class="btn ghost" data-base="${r.id}" type="button">基準にする</button>`}<button class="btn ghost" data-del="${r.id}" type="button" aria-label="削除">消す</button></td></tr>`}).join("")}</tbody></table></div>`:'<p class="mut">まだ録音はありません。</p>'}
+$("#vList").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.base){const id=b.dataset.base;setBase(kindOf(docs[id]),id);renderVoice();$("#vRes").innerHTML=""}
+  if(b.dataset.del){const id=b.dataset.del;if(b.dataset.sure){const k=docs[id]?kindOf(docs[id]):"other",wasB=baseId(k)===id;save(id,undefined);if(wasB)setBase(k,null);renderVoice()}else{b.dataset.sure=1;b.textContent="本当に消す"}}});
+$("#vGo").addEventListener("click",async()=>{const f=curFile;if(!f){$("#vMsg").textContent="録音ファイルを選んでください";return}
+  $("#vMsg").textContent="解析中…";
+  try{const m=await analyze(f);const label=$("#vl").value,id="v"+Date.now(),k=kind,tp=topic();
+    const isFirst=!baseId(k);save(id,{type:"voice",at:Date.now(),label,kind:k,topic:tp,m});
+    if(isFirst)setBase(k,id);
+    const nowB=baseId(k)===id,b=nowB?null:baseline(k),s=signs(m,b);
+    $("#vRes").innerHTML=`<div class="card"><h3>${nowB?`「${KN(k)}」の基準として保存しました`:`結果（${KN(k)}の基準と比較）`}</h3>${s?`<p class="find">緊張サイン <em>${s.length}</em>/5 ${s.length?`<span class="mut" style="font-size:15px;font-weight:400">（${esc(s.join("・"))}）</span>`:'<span class="mut" style="font-size:15px;font-weight:400">基準と近い声です</span>'}</p>`:""}${cmpTable(m,b)}<p class="mut" style="margin-top:8px">${m.sec}秒を解析。数値は録音環境で変わるので、1回ごとより変化の流れを見てください。</p></div>`;
+    $("#vMsg").textContent="";renderVoice()}
+  catch(e){$("#vMsg").textContent=e.message==="short"?"話している部分が短すぎるか、音が小さすぎました":"このファイルは読み込めませんでした。m4a・mp3・wavを試してください"}});
+
+
+const PTS=["最後まで話せた","用件が伝わった","自分から話しかけた","質問できた","相手の話を聞けた","名前を呼べた","間をとれた","緊張したまま話せた","逃げずにその場にいた"];
+const DIST=[["べき思考","「うまく話すべき」「噛んではいけない」と自分にルールを課す"],["白黒思考","少しの失敗で全部ダメだったと考える"],["深読み","相手が否定的に思っていると決めつける"],["悪い先読み","「きっと失敗する」と結果を予想してしまう"],["自分への注目","自分の見え方ばかりに注意が向く"],["いつも・絶対","一度のことを「いつもこうだ」と広げる"],["できた所を数えない","うまくいった部分を「たまたま」「当然」と流す"]];
+function renderPts(){const p=day(today()).pts||[];$("#pts").innerHTML=PTS.map((t,i)=>`<button type="button" class="chip" data-i="${i}" aria-pressed="${p.includes(t)}">${t}</button>`).join("")}
+$("#pts").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const t=PTS[+b.dataset.i],k=today(),o={...day(k)};let p=[...(o.pts||[])];
+  p=p.includes(t)?p.filter(x=>x!==t):[...p,t];o.pts=p;putDay(k,o);renderPts();flash("#saved",`できたポイント ${p.length}個`)});
+function updEnd(){const v=$("#m1").value.trim();$("#mEnd").textContent=v?`「${v}」ともう一度`:"結論をもう一度"}
+$("#m1").addEventListener("input",updEnd);
+let tSel=[];
+const LBL={now:["どんな場面だった？","頭に浮かんだ言葉（自動思考）","実際はどうだった？（事実）","別の見方（友だちに言うなら？）"],
+past:["昔のどんな出来事？","そのとき自分について決めつけたこと","今の自分から見ると、実際はどうだった？","あのときの自分にかける言葉"]};
+function setKind(k){$("#tk").value=k;LBL[k].forEach((t,i)=>$("#t"+(i+1)+"L").textContent=t)}
+$("#tk").addEventListener("change",e=>setKind(e.target.value));
+function renderDist(){$("#tds").innerHTML=DIST.map(([n],i)=>`<button type="button" class="chip" data-i="${i}" aria-pressed="${tSel.includes(n)}">${n}</button>`).join("");
+  $("#dHelp").innerHTML=DIST.map(([n,h])=>`<dt style="font-weight:700">${n}</dt><dd style="margin:0">${h}</dd>`).join("")}
+$("#tds").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const n=DIST[+b.dataset.i][0];tSel=tSel.includes(n)?tSel.filter(x=>x!==n):[...tSel,n];renderDist()});
+for(const f of ["tb","ta"])$("#"+f).addEventListener("input",e=>{$("#"+f+"O").textContent=e.target.value});
+$("#tSave").addEventListener("click",()=>{const v=i=>$("#t"+i).value.trim();if(!v(1)&&!v(2)){$("#tMsg").textContent="場面か、浮かんだ言葉を書いてください";return}
+  const id="t"+Date.now();save(id,{type:"thought",at:Date.now(),kind:$("#tk").value,s:v(1),a:v(2),d:tSel,f:v(3),alt:v(4),before:+$("#tb").value,after:+$("#ta").value});
+  for(let i=1;i<=4;i++)$("#t"+i).value="";tSel=[];renderDist();renderNotes();flash("#tMsg","保存しました")});
+function renderNotes(){const n=Object.keys(docs).filter(k=>/^t\d+$/.test(k)).map(k=>({id:k,...docs[k]})).sort((a,b)=>b.at-a.at);
+  $("#tList").innerHTML=n.length?n.map(r=>{const L=LBL[r.kind]||LBL.now;return `<div class="tr-item"><b>${fmt(ymd(new Date(r.at)))}</b> <span class="mut">${r.kind==="past"?"昔の失敗":"最近の場面"}　緊張 ${r.before??"-"} → ${r.after??"-"}</span>
+  <dl><dt>${L[0]}</dt><dd>${esc(r.s)}</dd><dt>${L[1]}</dt><dd>${esc(r.a)}</dd>${(r.d||[]).length?`<dt>クセ</dt><dd>${esc(r.d.join("・"))}</dd>`:""}<dt>${L[2]}</dt><dd>${esc(r.f)}</dd><dt>${L[3]}</dt><dd>${esc(r.alt)}</dd></dl>
+  <button class="btn ghost" data-del="${r.id}" type="button" style="margin-top:8px">消す</button></div>`}).join(""):'<p class="mut">まだノートはありません。</p>'}
+$("#tList").addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(!b)return;if(b.dataset.sure){save(b.dataset.del,undefined);renderNotes()}else{b.dataset.sure=1;b.textContent="本当に消す"}});
+document.querySelector("#learn").addEventListener("click",e=>{const b=e.target.closest(".go");if(!b)return;if(b.dataset.kind)setKind(b.dataset.kind);show(b.dataset.go);scrollTo(0,0)});
+
+
+let curFile=null,vURL=null;
+function setFile(f,label){if(!f)return;curFile=f;if(vURL)URL.revokeObjectURL(vURL);vURL=URL.createObjectURL(f);const a=$("#vPlay");a.src=vURL;a.hidden=false;
+  $("#vName").textContent=(label||"選んだファイル")+"："+(f.name||"録音")+"（解析するを押してください）";$("#vMsg").textContent="";$("#vRes").innerHTML=""}
+$("#vf").addEventListener("change",e=>setFile(e.target.files[0]));
+$("#vcap").addEventListener("change",e=>setFile(e.target.files[0],"録音"));
+{const md=navigator.mediaDevices,fp=document.featurePolicy||document.permissionsPolicy;
+ const ok=!!(md&&md.getUserMedia&&window.MediaRecorder);
+ if(ok){$("#micBtn").hidden=false;$("#capL").hidden=true;$("#micNote").textContent="「マイクで録音する」を押すと録音が始まり、もう一度押すと止まります。"}}
+let rec=null,recT=null;
+$("#micBtn").addEventListener("click",async()=>{const b=$("#micBtn");
+  if(rec){rec.stop();return}
+  try{const st=await navigator.mediaDevices.getUserMedia({audio:true});const ch=[];rec=new MediaRecorder(st);
+    rec.ondataavailable=e=>{if(e.data.size)ch.push(e.data)};
+    rec.onstop=()=>{st.getTracks().forEach(t=>t.stop());clearInterval(recT);const type=rec.mimeType||"audio/webm";rec=null;b.classList.remove("rec");b.textContent="マイクで録音する";
+      setFile(new File([new Blob(ch,{type})],"マイク録音."+(type.includes("mp4")?"m4a":"webm"),{type}),"マイク録音")};
+    rec.start();const t0=Date.now();b.classList.add("rec");b.textContent="録音中 0秒（押して止める）";
+    recT=setInterval(()=>{const s=Math.round((Date.now()-t0)/1000);b.textContent=`録音中 ${s}秒（押して止める）`;if(s>=90)rec&&rec.stop()},500);
+  }catch(e){b.classList.remove("rec");b.textContent="マイクで録音する";$("#micNote").textContent="マイクを使えませんでした（"+(e&&e.name||"エラー")+"）。マイクの使用を許可してもう一度押すか、ボイスメモなどで録ってから「録音ファイルを選ぶ」を使ってください。"}});
+
+const EYE=[["e1","テレビや動画の人の目元を見ながら話を聞く（3分）",3],["e2","鏡か自撮りで、自分の眉間を見て話す（30秒）",3],["e3","店員さんに「ありがとうございます」と言うとき、1秒目元を見る",4],["e4","慣れない人との会話で、文の終わりに目を合わせる",3],["e5","初対面の人と、3秒くらい目元を見て話す",2],["e6","表情が硬い人・忙しそうな人にも、同じ調子で用件を言い切る",2]];
+function renderEye(){const dd=day(today()).done||{};
+  $("#eTasks").innerHTML=EYE.map(([id,t,n],i)=>{const c=count7(id);return `<li><button class="chk" data-id="${id}" aria-pressed="${!!dd[id]}" aria-label="${t}">${dd[id]?"✓":""}</button><span class="t"><span class="mut">${i+1}段目　</span>${t}</span><span class="cnt"><b>${c}</b>/${n}</span></li>`}).join("");
+  const h=Object.keys(docs).filter(k=>/^d\d{8}$/.test(k)).sort().map(k=>docs[k]).filter(d=>d.eye!=null).slice(-14);
+  const lk=Object.keys(docs).filter(k=>/^d\d{8}$/.test(k)).map(k=>docs[k]).filter(d=>d.lookP!=null&&d.lookA!=null);
+  $("#lkSum").innerHTML=lk.length?`見え方の予想と実際：${lk.length}回の平均で、実際は予想より <b>${(lk.reduce((s,d)=>s+d.lookP-d.lookA,0)/lk.length).toFixed(1)}</b> 低い（マイナスなら高い）`:"";
+  $("#eHist").innerHTML=h.length?h.map(d=>`<div class="br"><span>${fmt(d.date)}</span><div class="tr"><div class="p2" style="width:${d.eye*10}%"></div></div><span>目線 ${d.eye}/10${d.lookP!=null?`・見え方 ${d.lookP}→${d.lookA}`:""}</span></div>${d.eyeNote?`<div class="mut" style="font-size:13px;margin:-4px 0 4px 4.6em">${esc(d.eyeNote)}</div>`:""}`).join(""):'<p class="mut">採点を保存すると、ここに並びます。</p>'}
+$("#eTasks").addEventListener("click",e=>{const b=e.target.closest(".chk");if(!b)return;const k=today(),o={...day(k)};o.done={...(o.done||{})};const id=b.dataset.id;
+  if(o.done[id])delete o.done[id];else o.done[id]=true;putDay(k,o);renderEye()});
+
+const MOODS={listen:["うなずいて聞いてくれる人","M62 78q8-6 18 0M120 78q10-6 18 0","M80 158q20 14 40 0",0,true,"話しやすい相手で、型を体に入れる"],
+flat:["無表情な人","M62 77h18M120 77h18","M83 162h34",0,false,"反応がなくても、伝わっていないとは限らない"],
+bored:["興味がなさそうな人","M62 80h18M120 80h18","M86 163q14 2 28-3",11,false,"目をそらされても、結論まで言い切る"],
+stern:["威圧的な人","M58 70l24 11M142 70l-24 11","M82 167q18-11 36 0",0,false,"硬い表情は評価とは限らない。同じ速さで続ける"]};
+function setMood(k){const [n,b,m,dx,nod,tip]=MOODS[k];$("#eBrow").setAttribute("d",b);$("#eMouth").setAttribute("d",m);
+  $("#eL").setAttribute("cx",70+dx);$("#eR").setAttribute("cx",130+dx);$("#eHead").classList.toggle("nod",!!nod);$("#eMoodTip").textContent=`相手：${n}。${tip}`}
+$("#eMood").addEventListener("change",e=>{if(!eT)setMood(e.target.value==="mix"?"listen":e.target.value)});
+const SPOTS=[[70,95,"左の目"],[130,95,"右の目"],[100,160,"口元"]];
+let eT=null;
+function stopE(){clearTimeout(eT);eT=null;$("#tg").setAttribute("r",0);$("#eHead").classList.remove("nod");$("#eCue").textContent="準備OK";$("#eSay").textContent=""}
+$("#eStart").addEventListener("click",()=>{stopE();const m=day(today()).memo||[];
+  const lines=[m[0],m[1],m[2],m[3]].filter(x=>x&&x.trim());const says=lines.length?lines:["はじめまして、よろしくお願いします。","今日は寒いですね。","駅から歩いて来られたんですか？","なるほど、そうなんですね。"];
+  let i=0;const end=Date.now()+60000,tg=$("#tg"),mv=$("#eMood").value,order=["listen","flat","bored","stern"];
+  setMood(mv==="mix"?"listen":mv);
+  const step=()=>{if(Date.now()>=end){stopE();$("#eCue").textContent="おつかれさま（1分）";const k=today(),o={...day(k)};o.done={...(o.done||{})};o.done.e2=true;o.drills={...(o.drills||{})};o.drills[mv]=(o.drills[mv]||0)+1;putDay(k,o);renderEye();renderDrills();return}
+    if(mv==="mix"&&i%3===0&&i>0)setMood(order[(i/3)%4]);
+    const [x,y,n]=SPOTS[i%3],sec=i%3===2?2:4;tg.setAttribute("cx",x);tg.setAttribute("cy",y);tg.setAttribute("r",i%3===2?26:18);
+    $("#eCue").textContent=`${n}を見る（${sec}秒）`;$("#eSay").textContent="「"+says[Math.floor(i/3)%says.length]+"」";i++;eT=setTimeout(step,sec*1000)};
+  step()});
+$("#eStop").addEventListener("click",stopE);
+let eFile=null,eURL=null;
+function setVid(f){if(!f)return;eFile=f;if(eURL)URL.revokeObjectURL(eURL);eURL=URL.createObjectURL(f);const v=$("#eVid");v.src=eURL;v.hidden=false;$("#eRate").hidden=false;$("#eMsg").textContent="";lkMsg()}
+$("#ecap").addEventListener("change",e=>setVid(e.target.files[0]));
+$("#ef").addEventListener("change",e=>setVid(e.target.files[0]));
+$("#eScore").addEventListener("input",e=>{$("#eScoreO").textContent=e.target.value});
+for(const x of ["lkP","lkA"])$("#"+x).addEventListener("input",e=>{$("#"+x+"O").textContent=e.target.value;lkMsg()});
+function lkMsg(){const d=+$("#lkP").value-+$("#lkA").value;$("#lkRes").innerHTML=$("#eRate").hidden?"":d>0?`思っていたより <em>${d}</em> 落ち着いて見えています。緊張は、内側で感じるほど外には出ていません。`:d<0?"予想より緊張して見えました。どこでそう見えたか（目線・速さ・姿勢）を1つだけ書いておきましょう。":"予想どおりの見え方でした。"}
+$("#eSave").addEventListener("click",()=>{const k=today(),o={...day(k)};o.eye=+$("#eScore").value;o.lookP=+$("#lkP").value;o.lookA=+$("#lkA").value;o.eyeNote=$("#eNote").value.trim();o.done={...(o.done||{})};o.done.e2=true;putDay(k,o);renderEye();flash("#eMsg","保存しました")});
+$("#eVoice").addEventListener("click",()=>{if(!eFile)return;setFile(eFile,"自撮りの録画");$("#vl").value="練習後";show("voice");scrollTo(0,0)});
+
+
+
+function renderDrills(){const c={};for(const k in docs)if(/^d\d{8}$/.test(k))for(const [m,n] of Object.entries(docs[k].drills||{}))c[m]=(c[m]||0)+n;
+  const names={...Object.fromEntries(Object.entries(MOODS).map(([k,v])=>[k,v[0]])),mix:"いろいろ"};
+  $("#eDrills").textContent=Object.keys(c).length?"ドリルの回数："+Object.entries(c).map(([m,n])=>`${names[m]||m} ${n}回`).join("、"):""}
+
+const LV=["全文の原稿","キーワードだけ","1行目だけ","メモなし"];
+function renderLv(){const v=day(today()).memoLv;$("#lv").innerHTML=LV.map((t,i)=>`<button type="button" class="chip" data-i="${i}" aria-pressed="${v===i}">${i+1}. ${t}</button>`).join("");
+  const c=[0,0,0,0];for(const k in docs)if(/^d\d{8}$/.test(k)&&docs[k].memoLv!=null)c[docs[k].memoLv]++;
+  $("#lvHist").textContent=c.some(x=>x)?"これまで："+LV.map((t,i)=>`${t} ${c[i]}回`).join("、"):"記録すると、段階ごとの回数がここに出ます。"}
+$("#lv").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const i=+b.dataset.i,k=today(),o={...day(k)};if(o.memoLv===i)delete o.memoLv;else o.memoLv=i;putDay(k,o);renderLv()});
+let pT=null,pEnd=0;
+function pTick(){const r=Math.max(0,Math.ceil((pEnd-Date.now())/1000));$("#pClock").textContent=r?`残り ${Math.floor(r/60)}:${pad(r%60)}`:"5分たちました。保存して閉じましょう";if(!r){clearInterval(pT);pT=null}}
+$("#pStart").addEventListener("click",()=>{clearInterval(pT);pEnd=Date.now()+300000;$("#pDone").hidden=true;pTick();pT=setInterval(pTick,1000);$("#p1").focus()});
+function renderPost(){const p=day(today()).post;["p1","p2","p3"].forEach((id,i)=>{const el=$("#"+id);if(document.activeElement!==el)el.value=p?(p[i]||""):""})}
+$("#pSave").addEventListener("click",()=>{const v=["p1","p2","p3"].map(id=>$("#"+id).value.trim());if(!v.some(x=>x)){$("#pMsg").textContent="1行だけでも書いてください";return}
+  const k=today(),o={...day(k)};o.post=v;o.done={...(o.done||{}),post:true};if(v[1]){const t=v[1];o.good=o.good?(o.good.includes(t)?o.good:o.good+"\n"+t):t}putDay(k,o);
+  clearInterval(pT);pT=null;$("#pClock").textContent="";$("#pDone").hidden=false;flash("#pMsg","保存しました");renderToday();$("#good").value=o.good||""});
+
+function renderAll(){renderKind();renderLv();renderPost();renderEye();renderDrills();setMood("listen");renderToday();renderPts();renderMemo();updEnd();renderProg();renderPlan();renderVoice();renderDist();renderNotes()}
+function show(v){document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));
+  document.querySelectorAll("main>section").forEach(s=>s.hidden=s.id!==v);if(v==="prog")renderProg()}
+document.querySelector("nav").addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(b.dataset.v)});
+renderAll();
+setStatus("この端末に保存中。サーバーにつないでいます…");
+
+(async()=>{
+  if(!window.claude||!claude.use){setStatus("この端末の中に保存しています");return}
+  let to=setTimeout(()=>setStatus("サーバーにつながらないため、この端末の中に保存しています"),10000);
+  try{
+    const [d,u]=await Promise.all([claude.use("db"),claude.use("user")]);
+    if(!d||!u){clearTimeout(to);setStatus("この端末の中に保存しています（サインインすると他の端末でも見られます）");return}
+    const id=await u.id();if(!id)throw 0;
+    const snap=await d.collection("data/users/"+id).get();
+    clearTimeout(to);
+    const remote={};for(const s of snap.docs){const k=s.id||"";if(k)remote[k]=s.data()}
+    const local=docs;docs={...local,...remote};
+    db=d;uid=id;synced=true;
+    for(const k in local)if(!(k in remote)||((local[k].at||0)>(remote[k].at||0))){docs[k]=local[k];pend[k]=local[k];flush(k)}
+    cache();renderAll();setStatus("保存されています（どの端末からでも見られます）");
+  }catch(e){clearTimeout(to);setStatus("サーバーにつながらないため、この端末の中に保存しています")}
+})();
+}
+</script>
+</body>
+</html>
