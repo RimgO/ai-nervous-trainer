@@ -305,7 +305,7 @@ video{max-height:60vh;background:#000}
 <div class="tip" id="kHint" style="margin-top:12px"></div>
 <div class="card" style="background:var(--bg);border:2px solid var(--line);margin-top:12px"><div id="kBody" style="font-size:17px;line-height:1.8"></div>
 <div class="row" style="margin-top:10px"><button class="btn ghost" id="kNext" type="button">別のお題</button><button class="btn ghost" id="kTimer" type="button">タイマー開始</button><span id="kT" style="font-size:22px;font-weight:700"></span></div></div>
-<p class="mut">おすすめの順番：①リラックスしているときに台本を読んで「基準」にする ②練習や本番の前後に同じ台本を読む ③慣れてきたら自己紹介やアドリブも（種類ごとに最初の1回が基準になります）。</p>
+<p class="mut">おすすめの順番：①リラックスしているときに台本を読んで「基準」にする ②練習や本番の前後に同じ台本を読む ③自己紹介・アドリブ・意見の1回目は台本の基準と比べて解析し、その録音がそれぞれの種類の基準になります。2回目からは同じ種類の基準と比べます。</p>
 <h3 style="margin-top:14px">2. 録音する</h3>
 <div class="row">
 <button class="btn" id="micBtn" type="button" hidden>マイクで録音する</button>
@@ -561,7 +561,7 @@ $("#planList").addEventListener("click",e=>{const b=e.target.closest("[data-w]")
 /* ---- voice ---- */
 const M=[["rate","話す速さ","回/秒","音のまとまりの数。緊張すると速くなりやすい",0.15,1],
 ["pause","間の多さ","回/分","0.3秒以上の間。言葉に詰まると増えやすい",0.3,1],
-["pitch","声の高さ","Hz","緊張すると上がりやすい",null,1],
+["pitch","声の高さ","Hz","緊張すると上がりやすい。一般的な話し声は男性 約85〜180Hz、女性 約165〜255Hz",null,1],
 ["jit","声の揺れ","半音","細かい上下。震えると大きくなる",0.3,1],
 ["range","抑揚","半音","高さの幅。緊張すると平坦になりやすい",0.25,-1],
 ["vol","声の大きさ","dB","録る距離で変わるので目安",null,-1]];
@@ -593,16 +593,22 @@ async function analyze(file){
   return{rate:+(peaks/spT).toFixed(2),pause:+(pauses/(dur/60)).toFixed(1),pitch:Math.round(med),
     jit:+median(jd).toFixed(2),range:+(pct(st,0.9)-pct(st,0.1)).toFixed(1),vol:+(median(db.filter((v,k)=>sp[k]))-floor).toFixed(1),sec:Math.round(dur)};
 }
-function signs(m,b){const out=[];if(!b)return null;
-  if(m.rate>b.rate*1.15)out.push("話すのが速い");
-  if(m.pause>b.pause*1.3+1)out.push("間が多い");
+function signs(m,b,cross){const out=[];if(!b)return null;
+  if(!cross&&m.rate>b.rate*1.15)out.push("話すのが速い");
+  if(!cross&&m.pause>b.pause*1.3+1)out.push("間が多い");
   if(m.pitch>b.pitch*Math.pow(2,1.5/12))out.push("声が高い");
   if(m.jit>b.jit*1.3)out.push("声が揺れている");
   if(m.range<b.range*0.75)out.push("抑揚が少ない");
   return out}
-function cmpTable(m,b){return `<div class="scroll"><table class="vt"><thead><tr><th>項目</th><th>今回</th><th>基準</th><th>見方</th></tr></thead><tbody>${M.map(([k,n,u,h])=>{
-  let cls="";if(b&&b[k]){const r=m[k]/b[k];if(r>1.1)cls="up";else if(r<0.9)cls="dn"}
-  return `<tr><td>${n}</td><td class="v ${cls}">${m[k]} <span class="mut">${u}</span></td><td>${b?b[k]:"-"}</td><td class="mut">${h}</td></tr>`}).join("")}</tbody></table></div>`}
+const RNG={rate:b=>[b*0.85,b*1.15],pause:b=>[0,b*1.3+1],pitch:b=>[b*Math.pow(2,-1.5/12),b*Math.pow(2,1.5/12)],jit:b=>[0,b*1.3],range:b=>[b*0.75,null],vol:b=>[b-4,b+4]};
+function cmpTable(m,b,cross){return `<div class="scroll"><table class="vt"><thead><tr><th>項目</th><th>今回</th><th>正常範囲</th><th>判定</th><th>見方</th></tr></thead><tbody>${M.map(([k,n,u,h])=>{
+  let rg="-",st="";const r1=x=>k==="jit"?Math.round(x*100)/100:Math.round(x*10)/10;
+  if(b&&b[k]!=null){const [lo,hi]=RNG[k](b[k]);rg=hi==null?`${r1(lo)} 以上`:lo<=0?`${r1(hi)} 以下`:`${r1(lo)}〜${r1(hi)}`;
+    const ref=(cross&&(k==="rate"||k==="pause"))||k==="vol";
+    const v=m[k],out=v<lo?"低め":hi!=null&&v>hi?"高め":"";
+    st=ref?`<span class="mut">参考${out?"（"+out+"）":""}</span>`:out?`<span class="up">${out}</span>`:`<span class="dn">範囲内</span>`}
+  return `<tr><td>${n}</td><td class="v">${m[k]} <span class="mut">${u}</span></td><td>${rg}</td><td>${st}</td><td class="mut">${h}</td></tr>`}).join("")}</tbody></table></div>
+  ${b?`<p class="mut" style="margin-top:8px">正常範囲は、あなたのリラックス時の基準（${b.rate}回/秒・${b.pitch}Hz など）から計算した「いつもの自分」の幅です。範囲の外に出た項目が緊張サインになります。${cross?"台本と比べるときは、話す速さと間は読み方の違いで変わるため参考扱いです。":""}声の大きさは録る距離で変わるので、いつも参考扱いです。</p>`:""}`}
 const vdocs=()=>Object.keys(docs).filter(k=>/^v\d+$/.test(k)).map(k=>({id:k,...docs[k]})).sort((a,b)=>b.at-a.at);
 const kindOf=r=>r.kind||"other";
 const baseId=k=>((settings().bases||{})[k])||(k==="other"?settings().base:null);
@@ -630,19 +636,20 @@ $("#kTimer").addEventListener("click",()=>{const b=$("#kTimer");if(kTimer){clear
   const tick=()=>{const s=Math.floor((Date.now()-t0)/1000);$("#kT").textContent=kind==="adlib"&&s<10?`考える ${10-s}`:goal?`${s}秒 / ${goal}`:`${s}秒`;if(goal&&s>=goal){clearInterval(kTimer);kTimer=null;b.textContent="タイマー開始";$("#kT").textContent="おわり"}};
   tick();kTimer=setInterval(tick,250)});
 
+function refFor(k){const own=baseline(k);if(own)return{m:own,k,cross:false,tot:5};const sb=k!=="script"&&baseline("script");return sb?{m:sb,k:"script",cross:true,tot:3}:{m:null,k,cross:false,tot:5}}
 function renderVoice(){const v=vdocs();
-  $("#vList").innerHTML=v.length?`<div class="scroll"><table class="vt"><thead><tr><th>日付</th><th>内容・場面</th><th>緊張サイン</th><th></th></tr></thead><tbody>${v.map(r=>{const isB=isBase(r),s=isB?null:signs(r.m,baseline(kindOf(r)));
-    return `<tr><td>${fmt(ymd(new Date(r.at)))}</td><td>${KN(kindOf(r))}<br><span class="mut">${esc(r.label)}${r.topic?"・"+esc(r.topic):""}</span></td><td>${isB?"<b>基準</b>":s?`<span class="sign" style="background:var(--${s.length>=3?"accSoft":"card"})">${s.length}/5</span> <span class="mut">${esc(s.join("・"))}</span>`:"-"}</td><td class="row" style="gap:6px">${isB?"":`<button class="btn ghost" data-base="${r.id}" type="button">基準にする</button>`}<button class="btn ghost" data-del="${r.id}" type="button" aria-label="削除">消す</button></td></tr>`}).join("")}</tbody></table></div>`:'<p class="mut">まだ録音はありません。</p>'}
+  $("#vList").innerHTML=v.length?`<div class="scroll"><table class="vt"><thead><tr><th>日付</th><th>内容・場面</th><th>緊張サイン</th><th></th></tr></thead><tbody>${v.map(r=>{const k=kindOf(r),isB=isBase(r),sb=baseline("script"),rf=isB?(k!=="script"&&sb?{m:sb,cross:true,tot:3}:{m:null,tot:5}):refFor(k),s=rf.m?signs(r.m,rf.m,rf.cross):null;
+    return `<tr><td>${fmt(ymd(new Date(r.at)))}</td><td>${KN(kindOf(r))}<br><span class="mut">${esc(r.label)}${r.topic?"・"+esc(r.topic):""}</span></td><td>${isB?"<b>基準</b> ":""}${s?`<span class="sign" style="background:var(--${s.length>=3?"accSoft":"card"})">${s.length}/${rf.tot}</span> <span class="mut">${esc(s.join("・"))}</span>`:isB?"":"-"}</td><td class="row" style="gap:6px">${isB?"":`<button class="btn ghost" data-base="${r.id}" type="button">基準にする</button>`}<button class="btn ghost" data-del="${r.id}" type="button" aria-label="削除">消す</button></td></tr>`}).join("")}</tbody></table></div>`:'<p class="mut">まだ録音はありません。</p>'}
 $("#vList").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
   if(b.dataset.base){const id=b.dataset.base;setBase(kindOf(docs[id]),id);renderVoice();$("#vRes").innerHTML=""}
   if(b.dataset.del){const id=b.dataset.del;if(b.dataset.sure){const k=docs[id]?kindOf(docs[id]):"other",wasB=baseId(k)===id;save(id,undefined);if(wasB)setBase(k,null);renderVoice()}else{b.dataset.sure=1;b.textContent="本当に消す"}}});
 $("#vGo").addEventListener("click",async()=>{const f=curFile;if(!f){$("#vMsg").textContent="録音ファイルを選んでください";return}
   $("#vMsg").textContent="解析中…";
   try{const m=await analyze(f);const label=$("#vl").value,id="v"+Date.now(),k=kind,tp=topic();
-    const isFirst=!baseId(k);save(id,{type:"voice",at:Date.now(),label,kind:k,topic:tp,m});
+    const rf=refFor(k),isFirst=!baseline(k);save(id,{type:"voice",at:Date.now(),label,kind:k,topic:tp,m});
     if(isFirst)setBase(k,id);
-    const nowB=baseId(k)===id,b=nowB?null:baseline(k),s=signs(m,b);
-    $("#vRes").innerHTML=`<div class="card"><h3>${nowB?`「${KN(k)}」の基準として保存しました`:`結果（${KN(k)}の基準と比較）`}</h3>${s?`<p class="find">緊張サイン <em>${s.length}</em>/5 ${s.length?`<span class="mut" style="font-size:15px;font-weight:400">（${esc(s.join("・"))}）</span>`:'<span class="mut" style="font-size:15px;font-weight:400">基準と近い声です</span>'}</p>`:""}${cmpTable(m,b)}<p class="mut" style="margin-top:8px">${m.sec}秒を解析。数値は録音環境で変わるので、1回ごとより変化の流れを見てください。</p></div>`;
+    const b=rf.m,s=signs(m,b,rf.cross);
+    $("#vRes").innerHTML=`<div class="card"><h3>${!b?`「${KN(k)}」の基準として保存しました`:rf.cross?`台本の基準と比較しました（この録音が「${KN(k)}」の基準になります）`:`結果（${KN(k)}の基準と比較）`}</h3>${rf.cross?`<p class="mut">台本は読む文章なので、話す速さと間は自己紹介やアドリブと自然に変わります。そのため、緊張サインは声の高さ・揺れ・抑揚の3つで判定しています。速さと間は表で参考に見てください。</p>`:""}${s?`<p class="find">緊張サイン <em>${s.length}</em>/${rf.tot} ${s.length?`<span class="mut" style="font-size:15px;font-weight:400">（${esc(s.join("・"))}）</span>`:'<span class="mut" style="font-size:15px;font-weight:400">基準と近い声です</span>'}</p>`:""}${cmpTable(m,b,rf.cross)}<p class="mut" style="margin-top:8px">${m.sec}秒を解析。数値は録音環境で変わるので、1回ごとより変化の流れを見てください。</p></div>`;
     $("#vMsg").textContent="";renderVoice()}
   catch(e){$("#vMsg").textContent=e.message==="short"?"話している部分が短すぎるか、音が小さすぎました":"このファイルは読み込めませんでした。m4a・mp3・wavを試してください"}});
 
