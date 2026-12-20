@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>あがり症 練習プラン</title>
-<meta name="claude:search" content="初対面の人と話すときの緊張を、8週間で少しずつ慣らしていく練習プランのアプリ。週ごとの小さな課題にチェックを入れ、予想と実際の緊張や疲れ、できたポイントを記録し、進み具合をグラフで見られる。緊張のしくみと3つの原因・対策の解説、思考記録の考え方ノート、PREPで組み立てる話す前のメモ、目を見て話す三角ゾーンのドリル（聞き手の表情が変わる）と自撮り練習、録音のお題（台本・自己紹介・アドリブ・意見）と録音した声のセルフチェックもある。段階的エクスポージャーの練習帳、習慣トラッカーのような見た目。">
+<meta name="claude:search" content="初対面の人と話すときの緊張を、8週間で少しずつ慣らしていく練習プランのアプリ。週ごとの小さな課題にチェックを入れ、予想と実際の緊張や疲れ、できたポイントを記録し、進み具合をグラフで見られる。緊張のしくみと3つの原因・対策の解説、思考記録の考え方ノート、PREPとストーリー5ステップで組み立てる話す前のメモ、声のウォームアップ、考え方のクセ7種類のチェックテスト、変わりたい理由の書き出し、目を見て話す三角ゾーンのドリル（聞き手の表情が変わる）と自撮り練習、録音のお題（台本・自己紹介・アドリブ・意見）と録音した声のセルフチェックもある。段階的エクスポージャーの練習帳、習慣トラッカーのような見た目。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -148,6 +148,7 @@ video{max-height:60vh;background:#000}
 <main class="wrap">
 
 <section id="today">
+<div class="tip" id="goalBox" hidden style="margin:0 0 14px"></div>
 <div class="wk" id="wkCard"></div>
 <h2 id="dayTitle">今日の課題</h2>
 <div class="card"><ul class="tasks" id="tasks"></ul>
@@ -205,6 +206,23 @@ video{max-height:60vh;background:#000}
 <label for="m3">具体例</label><input type="text" id="m3" placeholder="例：先月の集計は2日かかりましたが…">
 <p class="mut" style="margin-top:10px">最後に：<b id="mEnd">結論をもう一度</b></p>
 <div class="saved" id="mSaved"></div>
+</div>
+</div>
+<div class="grid2" style="margin-top:14px">
+<div class="card">
+<h3>ストーリーで話す（5ステップ）</h3>
+<p class="mut">自己紹介や体験談は、短い物語にすると覚えやすく、聞く人にも伝わりやすくなります。今日の日付で保存されます。</p>
+<label for="s0">1. 場面（いつ・どこで）</label><input type="text" id="s0" placeholder="例：去年の春、新しい部署に移ったとき">
+<label for="s1">2. 困ったこと・そのときの気持ち</label><input type="text" id="s1" placeholder="例：知らない人ばかりで、挨拶の声が出なかった">
+<label for="s2">3. やってみたこと</label><input type="text" id="s2" placeholder="例：毎朝、1人にだけ自分から挨拶すると決めた">
+<label for="s3">4. どうなったか</label><input type="text" id="s3" placeholder="例：1か月で、ほぼ全員と雑談できるようになった">
+<label for="s4">5. 伝えたいこと</label><input type="text" id="s4" placeholder="例：小さく始めれば、人見知りでも距離は縮まる">
+<div class="saved" id="sSaved"></div>
+</div>
+<div class="card">
+<h3>声のウォームアップ（2分）</h3>
+<p class="mut">話す前に声を出しておくと、最初のひと言が出やすくなります。やったものを押してください。</p>
+<ul class="tasks" id="vw"></ul>
 </div>
 </div>
 <h2>メモ（安全策）を少しずつ減らす</h2>
@@ -326,6 +344,13 @@ video{max-height:60vh;background:#000}
 </section>
 
 <section id="note" hidden>
+<h2>考え方のクセチェック（14問）</h2>
+<div class="card">
+<p>人前で話す場面を思い浮かべて、どれくらい当てはまるかを選びます。7種類の考え方のクセのうち、どれが強く出ているかがわかります。月に1回くらいやり直すと、変化を確かめられます。</p>
+<div id="qz"></div>
+<div class="row" style="margin-top:12px"><button class="btn" id="qGo" type="button">結果を見る</button><span class="saved" id="qMsg"></span></div>
+<div id="qRes"></div>
+</div>
 <h2>考え方ノート</h2>
 <div class="card">
 <p>緊張した場面のあと、頭に浮かんだ言葉を書き出して、別の見方を探します。認知行動療法の「思考記録」をもとにした書き方です。</p>
@@ -399,6 +424,21 @@ video{max-height:60vh;background:#000}
 </div>
 </div>
 
+<h2>変わる人と、変わらない人の違い</h2>
+<div class="card">
+<p>知識を得ただけでは緊張は変わりません。変わるのは、小さくても実際に話す回数を重ねた人です。始められない理由になりやすい3つには、こう向き合います。</p>
+<div class="pair">
+<div><h4>「時間がない」</h4><p style="margin:0;font-size:15px">課題はコンビニでのひと言など、1日1分で済むものから始めます。</p></div>
+<div><h4>「自信がない」</h4><p style="margin:0;font-size:15px">自信は行動の前ではなく、あとからついてきます。予想より実際の緊張が低かった記録が自信の材料になります。</p></div>
+<div><h4>「お金がない」</h4><p style="margin:0;font-size:15px">段階的に慣れる練習や考え方の見直しは、日常の場面を使って一人でもできます。</p></div>
+</div>
+</div>
+<h2>話し方教室の3本柱と、このアプリ</h2>
+<div class="card"><div class="scroll"><table class="vt"><thead><tr><th>柱</th><th>このアプリでは</th></tr></thead><tbody>
+<tr><td>心理学（認知行動療法）</td><td>考え方のクセチェック（7種類）、考え方ノート、予想と実際の比較、段階的な練習プラン</td></tr>
+<tr><td>スピーチ・プレゼンの技術</td><td>PREPメモ、ストーリー5ステップ、長く吐く呼吸、声のウォームアップ、録音と自撮りでのふり返り</td></tr>
+<tr><td>ヒプノセラピー（催眠療法）</td><td>取り入れていません。社交不安への効果を示す研究が少ないためです。過去の失敗の記憶には、考え方ノートの「昔の失敗」で向き合います</td></tr>
+</tbody></table></div></div>
 <h2>このアプリでの使い方</h2>
 <div class="card"><ol style="margin:0;padding-inline-start:20px">
 <li><b>話す前</b>：呼吸を3回、最初のひと言と結論をメモ</li>
@@ -408,7 +448,7 @@ video{max-height:60vh;background:#000}
 <li><b>引きずったとき</b>：考え方ノートに書いて、別の見方を探す</li>
 <li><b>週ごと</b>：課題がそろい、予想より実際が低い日が増えたら次の週へ</li>
 </ol></div>
-<p class="mut" style="margin-top:16px">根拠について：あがり症（社交不安）への対策で、研究による裏付けがいちばん多いのは認知行動療法（考え方の見直しと、段階的に慣れる練習）です。催眠療法は社交不安への効果を示す研究が少ないため、このアプリでは取り入れていません。話し方教室などがうたう改善率の数字は、第三者が確かめたものではない場合があります。</p>
+<p class="mut" style="margin-top:16px">根拠について：あがり症（社交不安）への対策で、研究による裏付けがいちばん多いのは認知行動療法（考え方の見直しと、段階的に慣れる練習）です。催眠療法は社交不安への効果を示す研究が少ないため、このアプリでは取り入れていません。話し方教室などがうたう改善率（たとえば95.5%）は、第三者が確かめた数字ではない場合があります。</p>
 </section>
 
 <section id="prog" hidden>
@@ -424,6 +464,16 @@ video{max-height:60vh;background:#000}
 </section>
 
 <section id="plan" hidden>
+<h2>はじめに：目的を書き出す</h2>
+<div class="card">
+<p>練習を続ける力になるのは「なぜ変わりたいか」がはっきりしていることです。つらさと、変われたときの未来を、自分の言葉で書いておきます。書いた内容は自動で保存され、「今日」の画面にも表示されます。</p>
+<label for="g1">今、あがり症でつらいこと</label><textarea id="g1" placeholder="例：初対面の人がいる会議で、言いたいことが言えない"></textarea>
+<label for="g2">あがり症のせいで失ったこと・あきらめたこと</label><textarea id="g2" placeholder="例：発表の機会を断った。交流会に行かなくなった"></textarea>
+<label for="g3">このまま続いたら、1年後・5年後はどうなりそう？</label><textarea id="g3"></textarea>
+<label for="g4">改善できたら、どんな気持ちになる？</label><textarea id="g4" placeholder="例：人と会う予定があっても、前の日から憂うつにならない"></textarea>
+<label for="g5">改善できたら、何をしたい？</label><textarea id="g5" placeholder="例：新しい人と仕事をする。趣味のサークルに入る"></textarea>
+<div class="saved" id="gSaved"></div>
+</div>
 <h2>8週間の流れ</h2>
 <p class="mut">カレンダー通りに進まなくて大丈夫です。今の週が楽になってきたら次へ。きつすぎたら前の週に戻っても構いません。</p>
 <ol class="plan" id="planList"></ol>
@@ -759,7 +809,32 @@ $("#pSave").addEventListener("click",()=>{const v=["p1","p2","p3"].map(id=>$("#"
   const k=today(),o={...day(k)};o.post=v;o.done={...(o.done||{}),post:true};if(v[1]){const t=v[1];o.good=o.good?(o.good.includes(t)?o.good:o.good+"\n"+t):t}putDay(k,o);
   clearInterval(pT);pT=null;$("#pClock").textContent="";$("#pDone").hidden=false;flash("#pMsg","保存しました");renderToday();$("#good").value=o.good||""});
 
-function renderAll(){renderKind();renderLv();renderPost();renderEye();renderDrills();setMood("listen");renderToday();renderPts();renderMemo();updEnd();renderProg();renderPlan();renderVoice();renderDist();renderNotes()}
+
+
+const GK=["g1","g2","g3","g4","g5"];
+function renderGoal(){const g=docs.motive||{};GK.forEach(k=>{const el=$("#"+k);if(document.activeElement!==el)el.value=g[k]||""});
+  const box=$("#goalBox");const t=[g.g4,g.g5].filter(x=>x&&x.trim());box.hidden=!t.length;if(t.length)box.innerHTML=`<b>目指していること</b><br>${t.map(esc).join("<br>")}`}
+let gT2;GK.forEach(k=>$("#"+k).addEventListener("input",()=>{clearTimeout(gT2);gT2=setTimeout(()=>{const o={at:Date.now()};GK.forEach(j=>o[j]=$("#"+j).value);save("motive",o);renderGoal();flash("#gSaved","保存しました")},800)}));
+const QS=[["べき思考","人前ではうまく話さなければならないと思う"],["白黒思考","一度言葉に詰まると、その発表全体が失敗だったと感じる"],["深読み","相手が無表情だと、自分を悪く思っていると感じる"],["悪い先読み","話す前から、きっとうまくいかないと思う"],["自分への注目","話している間、自分の顔や声がどう見えているかが気になる"],["いつも・絶対","一度失敗すると「自分はいつもこうだ」と思う"],["できた所を数えない","うまく話せても「たまたまだ」と思う"],
+["べき思考","緊張しているところを見せてはいけないと思う"],["白黒思考","完璧に話せなかったら、話さなかったのと同じだと思う"],["深読み","相手の小さな反応から、つまらないと思われていると考える"],["悪い先読み","話す予定があると、失敗する場面を何度も想像する"],["自分への注目","話している最中、相手の話より自分の様子に注意が向く"],["いつも・絶対","人前で話すのは絶対に無理だと感じる"],["できた所を数えない","終わったあと、できなかった所ばかり思い出す"]];
+const QL=["全く","少し","まあまあ","かなり","とても"];let qa={};
+function renderQuiz(){$("#qz").innerHTML=QS.map(([,q],i)=>`<div style="padding:10px 0;border-bottom:1px solid var(--line)"><p style="margin:0 0 6px">${i+1}. ${q}</p><div class="chips">${QL.map((l,v)=>`<button type="button" class="chip" data-q="${i}" data-v="${v}" aria-pressed="${qa[i]===v}" style="min-width:64px;padding:6px 10px">${l}</button>`).join("")}</div></div>`).join("")}
+$("#qz").addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(!b)return;qa[+b.dataset.q]=+b.dataset.v;renderQuiz()});
+function quizRes(sc,prev){const top=Object.entries(sc).sort((a,b)=>b[1]-a[1]);const help=Object.fromEntries(DIST);
+  return `<h3 style="margin-top:16px">結果</h3><div class="bars">${top.map(([n,v])=>{const d=prev&&prev[n]!=null?v-prev[n]:null;return `<div class="br" style="grid-template-columns:8.5em 1fr 4.6em"><span>${n}</span><div class="tr"><div class="${v>=5?"p2":"p1"}" style="width:${v/8*100}%"></div></div><span>${v}/8${d?` <span class="${d<0?"dn":"up"}">${d>0?"+":""}${d}</span>`:""}</span></div>`}).join("")}</div>
+  <div class="tip">いちばん強いのは<b>${top[0][0]}</b>（${help[top[0][0]]}）。考え方ノートを書くとき、このクセが出ていないか確かめてみてください。${prev?"右の数字は前回との差です。":""}</div>`}
+const qdocs=()=>Object.keys(docs).filter(k=>/^q\d+$/.test(k)).map(k=>docs[k]).sort((a,b)=>a.at-b.at);
+$("#qGo").addEventListener("click",()=>{if(Object.keys(qa).length<QS.length){$("#qMsg").textContent=`あと${QS.length-Object.keys(qa).length}問あります`;return}
+  const sc={};QS.forEach(([n],i)=>sc[n]=(sc[n]||0)+qa[i]);const prev=qdocs().slice(-1)[0];save("q"+Date.now(),{type:"quiz",at:Date.now(),sc});
+  $("#qRes").innerHTML=quizRes(sc,prev&&prev.sc);qa={};renderQuiz();$("#qMsg").textContent=""});
+function renderQuizLast(){const q=qdocs();if(q.length&&!$("#qRes").innerHTML)$("#qRes").innerHTML=`<p class="mut" style="margin-top:12px">前回（${fmt(ymd(new Date(q[q.length-1].at)))}）の結果</p>`+quizRes(q[q.length-1].sc,q.length>1?q[q.length-2].sc:null)}
+function renderStory(){const m=day(today()).story||[];for(let i=0;i<5;i++){const el=$("#s"+i);if(document.activeElement!==el)el.value=m[i]||""}}
+let sT;for(let i=0;i<5;i++)$("#s"+i).addEventListener("input",()=>{clearTimeout(sT);sT=setTimeout(()=>{const k=today(),o={...day(k)};o.story=[0,1,2,3,4].map(j=>$("#s"+j).value);putDay(k,o);flash("#sSaved","保存しました")},700)});
+const VW=[["腹式呼吸","お腹をふくらませて吸い、細く長く吐く。3回"],["ロングトーン","「あー」を同じ大きさで10秒。2回"],["口の体操","「あえいうえおあお」を口を大きく動かして3回"],["最初のひと言","口角を上げて「おはようございます」を1回"]];
+function renderVW(){const d=day(today()).vw||[];$("#vw").innerHTML=VW.map(([n,t],i)=>`<li><button class="chk" data-i="${i}" aria-pressed="${d.includes(i)}" aria-label="${n}">${d.includes(i)?"✓":""}</button><span class="t"><b>${n}</b><br><span class="mut">${t}</span></span></li>`).join("")}
+$("#vw").addEventListener("click",e=>{const b=e.target.closest(".chk");if(!b)return;const i=+b.dataset.i,k=today(),o={...day(k)};let d=[...(o.vw||[])];d=d.includes(i)?d.filter(x=>x!==i):[...d,i];o.vw=d;putDay(k,o);renderVW()});
+
+function renderAll(){renderGoal();renderQuiz();renderQuizLast();renderStory();renderVW();renderKind();renderLv();renderPost();renderEye();renderDrills();setMood("listen");renderToday();renderPts();renderMemo();updEnd();renderProg();renderPlan();renderVoice();renderDist();renderNotes()}
 function show(v){document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));
   document.querySelectorAll("main>section").forEach(s=>s.hidden=s.id!==v);if(v==="prog")renderProg()}
 document.querySelector("nav").addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(b.dataset.v)});
