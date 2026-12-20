@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>あがり症 練習プラン</title>
-<meta name="claude:search" content="初対面の人と話すときの緊張を、8週間で少しずつ慣らしていく練習プランのアプリ。週ごとの小さな課題にチェックを入れ、予想と実際の緊張や疲れ、できたポイントを記録し、進み具合をグラフで見られる。緊張のしくみと3つの原因・対策の解説、思考記録の考え方ノート、PREPとストーリー5ステップで組み立てる話す前のメモ、声のウォームアップ、考え方のクセ7種類のチェックテスト、変わりたい理由の書き出し、目を見て話す三角ゾーンのドリル（聞き手の表情が変わる）と自撮り練習、録音のお題（台本・自己紹介・アドリブ・意見）と録音した声のセルフチェックもある。段階的エクスポージャーの練習帳、習慣トラッカーのような見た目。">
+<meta name="claude:search" content="初対面の人と話すときの緊張を、8週間で少しずつ慣らしていく練習プランのアプリ。週ごとの小さな課題にチェックを入れ、予想と実際の緊張や疲れ、できたポイントを記録し、進み具合をグラフで見られる。緊張のしくみと3つの原因・対策の解説、思考記録の考え方ノート、PREPとストーリー5ステップで組み立てる話す前のメモ、声のウォームアップ、考え方のクセ7種類のチェックテスト、音声で聞くリラックス誘導と成功イメージの予行演習、変わりたい理由の書き出し、目を見て話す三角ゾーンのドリル（聞き手の表情が変わる）と自撮り練習、録音のお題（台本・自己紹介・アドリブ・意見）と録音した声のセルフチェックもある。段階的エクスポージャーの練習帳、習慣トラッカーのような見た目。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -92,6 +92,10 @@ textarea{min-height:76px;resize:vertical}
 .status{font-size:13px;color:var(--mut);margin-top:10px}
 input[type=file]{font:inherit;font-size:15px;max-width:100%}
 .scroll{overflow-x:auto}
+.hstage{background:var(--band);color:var(--bandInk);border-radius:16px;padding:24px 18px;min-height:190px;display:grid;place-items:center;text-align:center}
+.hline{font-size:clamp(19px,4.6vw,24px);line-height:1.7;max-width:34em;transition:opacity .8s}
+.hbar{height:6px;border-radius:3px;background:rgba(255,255,255,.2);margin-top:16px;width:100%;overflow:hidden}
+.hbar i{display:block;height:100%;width:0;background:var(--acc);transition:width .6s}
 .fb{display:inline-flex;align-items:center;justify-content:center;font-weight:700;min-height:44px;padding:10px 18px;border-radius:12px;background:var(--band);color:var(--bandInk);cursor:pointer;margin:0}
 .fb:focus-within{outline:3px solid var(--acc);outline-offset:2px}
 .fb input{position:absolute;width:1px;height:1px;opacity:0}
@@ -141,6 +145,7 @@ video{max-height:60vh;background:#000}
 <button role="tab" data-v="eye" aria-selected="false">目線</button>
 <button role="tab" data-v="voice" aria-selected="false">録音・声</button>
 <button role="tab" data-v="prog" aria-selected="false">進み具合</button>
+<button role="tab" data-v="hyp" aria-selected="false">イメージ誘導</button>
 <button role="tab" data-v="learn" aria-selected="false">しくみと対策</button>
 <button role="tab" data-v="plan" aria-selected="false">プラン全体</button>
 </nav>
@@ -373,6 +378,36 @@ video{max-height:60vh;background:#000}
 <div class="card" id="tList"></div>
 </section>
 
+<section id="hyp" hidden>
+<h2>イメージ誘導（ヒプノセラピーの考え方から）</h2>
+<div class="card">
+<p>ヒプノセラピーは、深くリラックスした状態で、イメージや自分への言葉を使う方法です。このアプリでは、一人で安全にできる2つの形で取り入れています。音声が流れるので、目を閉じて聞いてください。</p>
+<ul style="margin:0;padding-inline-start:20px;font-size:15px">
+<li><b>リラックス誘導（約5分）</b>：呼吸、体の力を抜く練習、安心できる場所のイメージ、自分への言葉</li>
+<li><b>成功イメージの予行演習（約5分）</b>：これから話す場面を、緊張しながらも最後まで話せる流れで思い描く。「話す前に」のメモがあれば、そのひと言が入ります</li>
+</ul>
+<p class="mut" style="margin:10px 0 0">過去の記憶をたどる「年齢退行」は、つらい記憶が強く出ることがあり、専門家と一緒に行うものなので入れていません。運転中や、すぐに動く必要がある場面では使わないでください。</p>
+</div>
+<div class="card">
+<label for="hk">どちらをする？</label>
+<select id="hk"><option value="relax">リラックス誘導（約5分）</option><option value="image">成功イメージの予行演習（約5分）</option></select>
+<label for="hp">自分への言葉（誘導の中でくり返します）</label>
+<input type="text" id="hp" placeholder="緊張していても、私は落ち着いて伝えられる">
+<label for="hb">いまの緊張</label>
+<div class="sl"><input type="range" id="hb" min="0" max="10" step="1" value="5"><output id="hbO">5</output></div>
+<label for="hv">聞き方</label>
+<select id="hv"><option value="voice">音声で聞く</option><option value="text">文字だけで進める</option></select>
+<div class="row" style="margin-top:12px"><button class="btn" id="hGo" type="button">はじめる</button><button class="btn ghost" id="hStop" type="button">止める</button></div>
+</div>
+<div class="hstage"><div style="width:100%"><div class="hline" id="hLine">準備ができたら「はじめる」を押してください</div><div class="hbar"><i id="hBar"></i></div></div></div>
+<div class="card" id="hAfter" hidden style="margin-top:14px">
+<label for="ha">終わったあとの緊張</label>
+<div class="sl"><input type="range" id="ha" min="0" max="10" step="1" value="3"><output id="haO">3</output></div>
+<div class="row" style="margin-top:10px"><button class="btn" id="hSave" type="button">記録する</button><span class="saved" id="hMsg"></span></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>これまでの記録</h3><div class="bars" id="hHist"></div></div>
+</section>
+
 <section id="learn" hidden>
 <h2>あがり症のしくみ</h2>
 <div class="card">
@@ -437,7 +472,7 @@ video{max-height:60vh;background:#000}
 <div class="card"><div class="scroll"><table class="vt"><thead><tr><th>柱</th><th>このアプリでは</th></tr></thead><tbody>
 <tr><td>心理学（認知行動療法）</td><td>考え方のクセチェック（7種類）、考え方ノート、予想と実際の比較、段階的な練習プラン</td></tr>
 <tr><td>スピーチ・プレゼンの技術</td><td>PREPメモ、ストーリー5ステップ、長く吐く呼吸、声のウォームアップ、録音と自撮りでのふり返り</td></tr>
-<tr><td>ヒプノセラピー（催眠療法）</td><td>取り入れていません。社交不安への効果を示す研究が少ないためです。過去の失敗の記憶には、考え方ノートの「昔の失敗」で向き合います</td></tr>
+<tr><td>ヒプノセラピー（催眠療法）</td><td>「イメージ誘導」タブで、リラックス誘導と成功イメージの予行演習として取り入れています。年齢退行（過去の記憶をたどる方法）は入れず、過去の失敗には考え方ノートの「昔の失敗」で向き合います</td></tr>
 </tbody></table></div></div>
 <h2>このアプリでの使い方</h2>
 <div class="card"><ol style="margin:0;padding-inline-start:20px">
@@ -448,7 +483,7 @@ video{max-height:60vh;background:#000}
 <li><b>引きずったとき</b>：考え方ノートに書いて、別の見方を探す</li>
 <li><b>週ごと</b>：課題がそろい、予想より実際が低い日が増えたら次の週へ</li>
 </ol></div>
-<p class="mut" style="margin-top:16px">根拠について：あがり症（社交不安）への対策で、研究による裏付けがいちばん多いのは認知行動療法（考え方の見直しと、段階的に慣れる練習）です。催眠療法は社交不安への効果を示す研究が少ないため、このアプリでは取り入れていません。話し方教室などがうたう改善率（たとえば95.5%）は、第三者が確かめた数字ではない場合があります。</p>
+<p class="mut" style="margin-top:16px">根拠について：あがり症（社交不安）への対策で、研究による裏付けがいちばん多いのは認知行動療法（考え方の見直しと、段階的に慣れる練習）です。リラクゼーションやイメージ練習は、緊張を和らげる助けとして広く使われています。一方、催眠療法が社交不安そのものを治すことを示す研究はまだ少ないため、このアプリでは練習の代わりではなく「練習の前の準備」として使う位置づけにしています。話し方教室などがうたう改善率（たとえば95.5%）は、第三者が確かめた数字ではない場合があります。</p>
 </section>
 
 <section id="prog" hidden>
@@ -834,8 +869,48 @@ const VW=[["腹式呼吸","お腹をふくらませて吸い、細く長く吐�
 function renderVW(){const d=day(today()).vw||[];$("#vw").innerHTML=VW.map(([n,t],i)=>`<li><button class="chk" data-i="${i}" aria-pressed="${d.includes(i)}" aria-label="${n}">${d.includes(i)?"✓":""}</button><span class="t"><b>${n}</b><br><span class="mut">${t}</span></span></li>`).join("")}
 $("#vw").addEventListener("click",e=>{const b=e.target.closest(".chk");if(!b)return;const i=+b.dataset.i,k=today(),o={...day(k)};let d=[...(o.vw||[])];d=d.includes(i)?d.filter(x=>x!==i):[...d,i];o.vw=d;putDay(k,o);renderVW()});
 
-function renderAll(){renderGoal();renderQuiz();renderQuizLast();renderStory();renderVW();renderKind();renderLv();renderPost();renderEye();renderDrills();setMood("listen");renderToday();renderPts();renderMemo();updEnd();renderProg();renderPlan();renderVoice();renderDist();renderNotes()}
-function show(v){document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));
+
+
+const HDEF="緊張していても、私は落ち着いて伝えられる";
+function hScript(k){const ph=($("#hp").value.trim()||HDEF),m=day(today()).memo||[];
+  const ind=[["楽な姿勢で座ります。目を閉じても、開けたままでも大丈夫です。",3],["ゆっくり鼻から息を吸って……口から、長く吐きます。",6],["もう一度。吸って……長く、吐きます。",6]];
+  const back=[["では、1から5まで数えて戻ってきます。",2],["1……2……3。手や足を少し動かします。",4],["4……5。ゆっくり目を開けます。おつかれさまでした。",2]];
+  if(k==="relax")return[...ind,["次に、両手をぎゅっと握って、肩をすくめます。そのまま5秒、力を入れます。",6],["ストンと力を抜きます。力が抜けていく感じを味わいましょう。",8],
+    ["顔の力も抜いていきます。おでこ、目のまわり、あご。口が少し開いても大丈夫です。",8],["これから10から1まで数えます。数が減るごとに、体が少しずつ重く、ゆったりしていきます。",3],
+    ["10……9……8……",5],["7……6……5……",5],["4……3……2……1。",6],["あなたが安心できる場所を思い浮かべてください。実際の場所でも、想像の場所でもかまいません。",8],
+    ["そこで見えるもの、聞こえる音、肌に感じる空気を、ひとつずつ感じてみます。",12],["この落ち着いた感じは、長く吐く息ひとつで、いつでも思い出せます。",6],
+    ["心の中で、自分への言葉をゆっくり3回くり返します。",3],[ph,6],[ph,6],[ph,8],...back];
+  return[...ind,["5から1まで数えるあいだに、体の力が抜けていきます。5……4……3……2……1。",8],
+    ["これから話す場面を思い浮かべます。場所、部屋の明るさ、そこにいる人たち。",10],["あなたの番が近づいてきます。胸が少しどきどきしても、それは体が準備している合図です。",6],
+    ["長く息を吐いて、最初のひと言を言います。",3],[(m[0]&&m[0].trim())||"はじめまして、よろしくお願いします。",6],
+    ["相手があなたのほうを見ています。眉間のあたりを見ながら、言いたいことを伝えます。",4],[(m[1]&&m[1].trim())||"いちばん伝えたいことを、ひとつだけ言います。",6],
+    ["声が少し震えても、言葉が少し詰まっても、話は続いていきます。そのまま最後まで話します。",8],["相手がうなずいています。あなたの話は伝わっています。",6],
+    ["話し終えて、席に戻ります。肩の力が抜けて、ほっとしているのを感じます。",8],["緊張しながらも最後まで話せた自分を、心の中でほめてあげましょう。",6],
+    ["自分への言葉を2回くり返します。",2],[ph,6],[ph,8],...back]}
+let hRun=0,tts=null;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{try{if(window.claude&&claude.use)tts=await claude.use("tts")}catch(e){}})();
+async function say(t,run){
+  if($("#hv").value!=="voice")return sleep(Math.max(2500,t.length*170));
+  if(tts){try{await tts.speak(t,{rate:0.85,language:"ja"});return}catch(e){if(hRun!==run)return}}
+  if(window.speechSynthesis&&window.SpeechSynthesisUtterance){return new Promise(r=>{const u=new SpeechSynthesisUtterance(t);u.lang="ja-JP";u.rate=0.85;u.onend=r;u.onerror=r;speechSynthesis.speak(u);setTimeout(r,t.length*400+4000)})}
+  return sleep(Math.max(2500,t.length*170))}
+function hHalt(){hRun++;try{tts&&tts.stop()}catch(e){}try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}}
+$("#hGo").addEventListener("click",async()=>{hHalt();const run=hRun,k=$("#hk").value,L=hScript(k);$("#hAfter").hidden=true;
+  try{localStorage.setItem("agari-hp",$("#hp").value)}catch(e){}
+  for(let i=0;i<L.length;i++){if(hRun!==run)return;$("#hLine").textContent=L[i][0];$("#hBar").style.width=(i+1)/L.length*100+"%";
+    await say(L[i][0],run);if(hRun!==run)return;await sleep(L[i][1]*1000)}
+  if(hRun!==run)return;$("#hLine").textContent="おつかれさまでした";$("#hAfter").hidden=false;hk0=k});
+let hk0="relax";
+$("#hStop").addEventListener("click",()=>{hHalt();$("#hLine").textContent="止めました";$("#hBar").style.width="0"});
+for(const f of ["hb","ha"])$("#"+f).addEventListener("input",e=>{$("#"+f+"O").textContent=e.target.value});
+$("#hSave").addEventListener("click",()=>{const k=today(),o={...day(k)};o.hyp=[...(o.hyp||[]),{k:hk0,b:+$("#hb").value,a:+$("#ha").value}];putDay(k,o);renderHyp();flash("#hMsg","記録しました");$("#hAfter").hidden=true});
+function renderHyp(){try{const v=localStorage.getItem("agari-hp");if(v&&!$("#hp").value)$("#hp").value=v}catch(e){}
+  const rows=[];for(const k of Object.keys(docs).filter(k=>/^d\d{8}$/.test(k)).sort())for(const h of (docs[k].hyp||[]))rows.push({d:docs[k].date,...h});
+  $("#hHist").innerHTML=rows.length?rows.slice(-14).map(r=>`<div class="br"><span>${fmt(r.d)}</span><div class="tr"><div class="p1" style="width:${r.b*10}%"></div><div class="p2" style="width:${r.a*10}%"></div></div><span>${r.b}→${r.a}</span></div>`).join("")+'<p class="mut" style="margin:6px 0 0">上が始める前、下が終わったあとの緊張</p>':'<p class="mut">まだ記録はありません。</p>'}
+
+function renderAll(){renderHyp();renderGoal();renderQuiz();renderQuizLast();renderStory();renderVW();renderKind();renderLv();renderPost();renderEye();renderDrills();setMood("listen");renderToday();renderPts();renderMemo();updEnd();renderProg();renderPlan();renderVoice();renderDist();renderNotes()}
+function show(v){if(v!=="hyp"&&typeof hHalt==="function")hHalt();document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));
   document.querySelectorAll("main>section").forEach(s=>s.hidden=s.id!==v);if(v==="prog")renderProg()}
 document.querySelector("nav").addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(b.dataset.v)});
 renderAll();
